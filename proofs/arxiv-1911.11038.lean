@@ -1,4 +1,12 @@
 import OMAStatements.S_arxiv_1911_11038
+open Bool renaming and_eq_true_iff → 𝔎,or_eq_true → 𝕧
+open Finset renaming Icc → 𝒜,mem_Icc → 𝒞,mem_filter → 𝒢,range → 𝒥,card_pos → 𝒦,not_nonempty_iff_eq_empty → 𝒩,mem_sdiff → 𝒬,mem_erase → 𝒯,mem_of_mem_erase → 𝒱,max'_mem → 𝒲,sum_le_sum → 𝒴,card_sdiff_add_card_eq_card → 𝒵,mem_range → 𝒶,sdiff_sdiff_eq_self → 𝒸,sdiff_subset → 𝒹,mem_powerset → 𝒻,card_le_card → 𝒽,le_max' → 𝓀,single_le_sum → 𝓁,card_eq_zero → 𝓃,sum_range_succ' → 𝓅,filter_true_of_mem → 𝓉,eq_empty_iff_forall_notMem → 𝓊,mul_sum → 𝓋,mem_insert → 𝓌,sum_add_distrib → 𝓍,sum_range_succ → 𝓏,eq_of_subset_of_card_le → 𝓐,mem_singleton → 𝓓,card_erase_of_mem → 𝓘,sum_sdiff → 𝓛,sum_erase_add → 𝓢,sum_le_sum_of_subset_of_nonneg → 𝓧,notMem_empty → 𝓩,max'_eq_sup' → 𝓪,empty_subset → 𝓫,sup'_eq_sup → 𝓮,sum_congr → 𝓱,mem_inter → 𝓲,mem_image → 𝓳,singleton_subset_iff → 𝓷,filter_subset_filter → 𝓸,card_sdiff_of_subset → 𝓹,card_image_of_injOn → 𝓻,le_sup → 𝓾,sum_range_reflect → 𝓿,inter_subset_left → 𝔀,mem_insert_self → 𝔃,card_powerset → 𝔅,insert_erase → 𝔉,erase_insert → 𝔊,card_eq_one → 𝔍,range_mono → 𝔑,card_empty → 𝔒,sup_mono → 𝔬,sum_range → 𝔭,sum_mul → 𝔮,sum_le_sum_of_subset → 𝔯,sum_image → 𝔰,sum_empty → 𝔱,sum_Icc_succ_top → 𝔲,ssubset_iff_subset_ne → 𝔳,singleton_nonempty → 𝔴,sdiff_singleton_eq_erase → 𝔵,sdiff_eq_empty_iff_subset → 𝔶,powerset_mono → 𝔷,powerset_insert → 𝔸,not_subset → 𝔹,notMem_erase → 𝔾,min'_mem → 𝕀,min'_le → 𝕁,mem_union → 𝕂,mem_powersetCard → 𝕃,mem_of_mem_filter → 𝕄,mem_biUnion → 𝕆,max'_singleton → 𝕊,inter_subset_right → 𝕌,inter_comm → 𝕍,filter_union → 𝕎,filter_insert → 𝕏,erase_subset → 𝕐,disjoint_left → 𝕒,card_union_of_disjoint → 𝕓,card_singleton → 𝕔,card_powersetCard → 𝕕,card_lt_card → 𝕖,card_le_card_of_injOn → 𝕗,card_insert_of_notMem → 𝕘,card_filter_add_card_filter_not → 𝕙,card_biUnion_le → 𝕚,card → 𝕛
+open Function renaming iterate_succ_apply' → 𝒰,iterate_succ_apply → 𝒾,iterate_zero → 𝔁,iterate_add_apply → 𝔫
+open List renaming all_eq_true → 𝓑,mem_range → 𝓨,range → 𝓽,finRange → 𝔂,getElem?_eq_none → 𝔈,range' → 𝕝,mem_range' → 𝕞,mem_map → 𝕟,mem_flatMap → 𝕠,getElem_map → 𝕡,getElem_finRange → 𝕢,getElem_cons_succ → 𝕣,getElem?_map → 𝕤,getElem?_eq_getElem → 𝕥,getElem?_cons_succ → 𝕦
+open Nat renaming choose_succ_succ' → 𝒪,choose_one_right → 𝒳,sub_add_cancel → 𝒷,zero_le → 𝒿,mul_le_mul_right → 𝓂,add_comm → 𝓆,descFactorial_eq_factorial_mul_choose → 𝓇,choose_le_choose → 𝓈,le_div_iff_mul_le → 𝓒,pow_le_pow_right → 𝓔,fast_choose → 𝓖,mul_comm → 𝓗,add_sub_of_le → 𝓚,descFactorial_le_pow → 𝓜,choose_eq_descFactorial_div_factorial → 𝓣,choose_zero_right → 𝓥,choose_le_pow_div → 𝓦,choose_pos → 𝓬,cast_ofNat → 𝓭,mul_le_mul_left → 𝓯,add_succ → 𝓵,factorial_mul_descFactorial → 𝓶,mul_add → 𝓺,pow_sub_le_descFactorial → 𝓼,choose_eq_zero_of_lt → 𝔄,cast_pow → 𝔇,choose_two_right → 𝔐,pow_le_pow_left → 𝔓,div_mul_le_self → 𝔔,add_le_add_left → 𝔖,sub_le → 𝔗,pos_of_ne_zero → 𝔘,factorial_succ → 𝔙,succ_le_of_lt → 𝔚,lt_succ_self → 𝔛,le_induction → 𝔜,div_le_self → 𝔞,add_one_mul → 𝔟,cast_one → 𝔤,cast_add → 𝔥,add_zero → 𝔦,mul_one → 𝔨,add_mul → 𝔩
+open Real renaming rpow_natCast → 𝓎,rpow_add → 𝓙,rpow_natCast_mul → 𝓠,rpow_le_rpow → 𝓰,rpow_le_rpow_of_exponent_le → 𝓴,rpow_one → 𝔡,rpow_neg → 𝔢,mul_rpow → 𝔣,rpow_le_rpow_of_nonpos → 𝕜
+open Set renaming ncard_coe_finset → 𝔏,InjOn → 𝔪
+
 
 /-!
 Nicklasson's Conjecture B.1 (https://arxiv.org/abs/1911.11038). For strict
@@ -25,24 +33,24 @@ theorem below_iff_all_tails {a b : Finset ℕ} :
   · intro h x
     by_cases hn : (a.filter fun y => x ≤ y).Nonempty
     · let y := (a.filter fun z => x ≤ z).min' hn
-      have hy : y ∈ a.filter (fun z => x ≤ z) := Finset.min'_mem _ _
-      have hxy := (Finset.mem_filter.mp hy).2
+      have hy : y ∈ a.filter (fun z => x ≤ z) := 𝕀               _ _
+      have hxy := (𝒢.mp                 hy).2
       have hYa : a.filter (fun z => x ≤ z) = a.filter (fun z => y ≤ z) := by
         ext z
         constructor
         · intro hz
-          exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hz).1, Finset.min'_le _ _ hz⟩
+          exact 𝒢.mpr                 ⟨(𝒢.mp                 hz).1, 𝕁              _ _ hz⟩
         · intro hz
-          exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hz).1,
-            hxy.trans (Finset.mem_filter.mp hz).2⟩
+          exact 𝒢.mpr                 ⟨(𝒢.mp                 hz).1,
+            hxy.trans (𝒢.mp                 hz).2⟩
       calc
-        tail a x = tail a y := congrArg Finset.card hYa
-        _ ≤ tail b y := h y (Finset.mem_filter.mp hy).1
-        _ ≤ tail b x := Finset.card_le_card fun z hz =>
-          Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hz).1, hxy.trans (Finset.mem_filter.mp hz).2⟩
+        tail a x = tail a y := congrArg 𝕛           hYa
+        _ ≤ tail b y := h y (𝒢.mp                 hy).1
+        _ ≤ tail b x := 𝒽                   fun z hz =>
+          𝒢.mpr                 ⟨(𝒢.mp                 hz).1, hxy.trans (𝒢.mp                 hz).2⟩
     · unfold tail
-      rw [Finset.not_nonempty_iff_eq_empty.mp hn, Finset.card_empty]
-      exact Nat.zero_le _
+      rw [𝒩.mp                                hn, 𝔒                ]
+      exact 𝒿           _
   · exact fun h x _ => h x
 
 private theorem tail_complement {base s : Finset ℕ} (hs : s ⊆ base) (x : ℕ) :
@@ -51,10 +59,10 @@ private theorem tail_complement {base s : Finset ℕ} (hs : s ⊆ base) (x : ℕ
   have hdiff : (base \ s).filter (fun y => x ≤ y) =
       (base.filter fun y => x ≤ y) \ (s.filter fun y => x ≤ y) := by
     ext y
-    simp only [Finset.mem_filter, Finset.mem_sdiff]
+    simp only [𝒢                , 𝒬               ]
     tauto
   rw [hdiff]
-  exact Finset.card_sdiff_add_card_eq_card (Finset.filter_subset_filter _ hs)
+  exact 𝒵                                  (𝓸                           _ hs)
 
 theorem below_iff_complement {base a b : Finset ℕ} (ha : a ⊆ base) (hb : b ⊆ base) :
     Below a b ↔ Below (base \ b) (base \ a) := by
@@ -75,71 +83,71 @@ theorem belowCount_eq_aboveCount {base b : Finset ℕ} (hb : b ⊆ base) :
     belowCount base b = aboveCount base (base \ b) := by
   apply Set.ncard_congr'
   refine {
-    toFun := fun x => ⟨base \ x.val, Finset.sdiff_subset,
+    toFun := fun x => ⟨base \ x.val, 𝒹                  ,
       (below_iff_complement x.property.1 hb).mp x.property.2⟩
-    invFun := fun y => ⟨base \ y.val, Finset.sdiff_subset, ?_⟩
-    left_inv := fun x => Subtype.ext (Finset.sdiff_sdiff_eq_self x.property.1)
-    right_inv := fun y => Subtype.ext (Finset.sdiff_sdiff_eq_self y.property.1)
+    invFun := fun y => ⟨base \ y.val, 𝒹                  , ?_⟩
+    left_inv := fun x => Subtype.ext (𝒸                          x.property.1)
+    right_inv := fun y => Subtype.ext (𝒸                          y.property.1)
   }
-  have hy := (below_iff_complement Finset.sdiff_subset y.property.1).mp y.property.2
-  rwa [Finset.sdiff_sdiff_eq_self hb] at hy
+  have hy := (below_iff_complement 𝒹                   y.property.1).mp y.property.2
+  rwa [𝒸                          hb] at hy
 
 theorem sum_interval_eq_choose (N : ℕ) :
-    ∑ i ∈ Finset.Icc 1 N, i = (N+1).choose 2 := by
+    ∑ i ∈ 𝒜          1 N, i = (N+1).choose 2 := by
   induction N with
   | zero => decide
   | succ n ih =>
-    rw [Finset.sum_Icc_succ_top (by omega : 1 ≤ n+1), ih]
-    rw [Nat.choose_succ_succ' (n+1) 1, Nat.choose_one_right]
-    exact Nat.add_comm _ _
+    rw [𝔲                       (by omega : 1 ≤ n+1), ih]
+    rw [𝒪                     (n+1) 1, 𝒳                   ]
+    exact 𝓆            _ _
 
-theorem sum_of_missing_parts {N v : ℕ} {s : Finset ℕ} (hs₁ : s ⊆ Finset.Icc 1 N)
+theorem sum_of_missing_parts {N v : ℕ} {s : Finset ℕ} (hs₁ : s ⊆ 𝒜          1 N)
     (hs₂ : ∑ x ∈ s, x = v) (hv : v ≤ (N+1).choose 2) :
-    ∑ x ∈ Finset.Icc 1 N \ s, x = (N+1).choose 2 - v := by
-  have h := Finset.sum_sdiff (f := id) hs₁
+    ∑ x ∈ 𝒜          1 N \ s, x = (N+1).choose 2 - v := by
+  have h := 𝓛                (f := id) hs₁
   simp only [id_eq, hs₂, sum_interval_eq_choose] at h
   omega
 
 private theorem tail_insert_of_le {s : Finset ℕ} {v x : ℕ} (hv : v ∉ s) (hx : x ≤ v) :
     tail (insert v s) x = tail s x + 1 := by
   unfold tail
-  rw [Finset.filter_insert, if_pos hx, Finset.card_insert_of_notMem]
-  exact fun h => hv (Finset.mem_of_mem_filter v h)
+  rw [𝕏                   , if_pos hx, 𝕘                           ]
+  exact fun h => hv (𝕄                        v h)
 
 private theorem compare_insert_largest {D F : Finset ℕ} (hD : D.Nonempty) {v : ℕ}
     (hFD : v ∉ F) (hDv : D.max' hD ≤ v) :
     Below D (insert v F) ↔ Below (D.erase (D.max' hD)) F := by
   let d := D.max' hD
-  have hd : d ∈ D := Finset.max'_mem _ _
+  have hd : d ∈ D := 𝒲               _ _
   have htail (x : ℕ) (hx : x ≤ d) : tail D x = tail (D.erase d) x + 1 := by
-    conv_lhs => rw [← Finset.insert_erase hd]
-    exact tail_insert_of_le (Finset.notMem_erase d D) hx
+    conv_lhs => rw [← 𝔉                   hd]
+    exact tail_insert_of_le (𝔾                   d D) hx
   have htop : tail (D.erase d) d = 0 := by
     unfold tail
-    suffices (D.erase d).filter (fun y => d ≤ y) = ∅ by rw [this, Finset.card_empty]
-    apply Finset.eq_empty_iff_forall_notMem.mpr
+    suffices (D.erase d).filter (fun y => d ≤ y) = ∅ by rw [this, 𝔒                ]
+    apply 𝓊.mpr                                
     intro y hy
-    have hge := (Finset.mem_filter.mp hy).2
-    have hne := (Finset.mem_erase.mp (Finset.mem_filter.mp hy).1).1
-    have hle : y ≤ d := Finset.le_max' _ _ (Finset.mem_of_mem_erase (Finset.mem_filter.mp hy).1)
+    have hge := (𝒢.mp                 hy).2
+    have hne := (𝒯.mp                (𝒢.mp                 hy).1).1
+    have hle : y ≤ d := 𝓀              _ _ (𝒱                       (𝒢.mp                 hy).1)
     exact hne (hle.antisymm hge)
   constructor
   · intro h x hx
-    have hxD := Finset.mem_of_mem_erase hx
-    have hxd : x ≤ d := Finset.le_max' _ _ hxD
+    have hxD := 𝒱                       hx
+    have hxd : x ≤ d := 𝓀              _ _ hxD
     have hxv := hxd.trans hDv
     have hh := h x hxD
     rw [htail x hxd, tail_insert_of_le hFD hxv] at hh
     change tail (D.erase d) x ≤ tail F x
     omega
   · intro h x hx
-    have hxd : x ≤ d := Finset.le_max' _ _ hx
+    have hxd : x ≤ d := 𝓀              _ _ hx
     have hxv := hxd.trans hDv
     rw [htail x hxd, tail_insert_of_le hFD hxv]
     by_cases he : x = d
     · rw [he,htop]
-      exact Nat.succ_le_succ (Nat.zero_le _)
-    · exact Nat.add_le_add_right (h x (Finset.mem_erase.mpr ⟨he,hx⟩)) 1
+      exact Nat.succ_le_succ (𝒿           _)
+    · exact Nat.add_le_add_right (h x (𝒯.mpr                ⟨he,hx⟩)) 1
 
 noncomputable def fails (base D : Finset ℕ) : ℕ := by
   classical
@@ -151,9 +159,9 @@ theorem aboveCount_add_fails (base D : Finset ℕ) :
   have hset : {F : Finset ℕ | F ⊆ base ∧ Below D F} =
       ((base.powerset.filter (fun F => Below D F) : Finset (Finset ℕ)) : Set (Finset ℕ)) := by
     ext F
-    simp [Finset.mem_powerset]
-  rw [aboveCount, hset, Set.ncard_coe_finset, fails]
-  rw [Finset.card_filter_add_card_filter_not, Finset.card_powerset]
+    simp [𝒻                  ]
+  rw [aboveCount, hset, 𝔏                   , fails]
+  rw [𝕙                                     , 𝔅                   ]
 
 /-- Splitting on whether the new largest available part is used shows
 that the forward difference deletes the largest required part. -/
@@ -165,33 +173,33 @@ theorem fails_insert_largest {base D : Finset ℕ} (hD : D.Nonempty) {v : ℕ}
   let P := base.powerset
   let Q := P.filter (fun F => ¬ Below (D.erase d) F)
   have hi (F : Finset ℕ) (hF : F ∈ P) : v ∉ F := by
-    exact fun h => hv (Finset.mem_powerset.mp hF h)
+    exact fun h => hv (𝒻.mp                   hF h)
   have hfilter : ((P.image (insert v)).filter fun F => ¬ Below D F) =
       Q.image (insert v) := by
     ext F
-    simp only [Q, Finset.mem_filter, Finset.mem_image]
+    simp only [Q, 𝒢                , 𝓳               ]
     constructor
     · rintro ⟨⟨S,hS,rfl⟩,hno⟩
       exact ⟨S,⟨hS,fun h => hno ((compare_insert_largest hD (hi S hS) hDv).mpr h)⟩,rfl⟩
     · rintro ⟨S,⟨hS,hno⟩,rfl⟩
       exact ⟨⟨S,hS,rfl⟩,fun h => hno ((compare_insert_largest hD (hi S hS) hDv).mp h)⟩
   have hdis : Disjoint (Q.image (insert v)) (P.filter (fun F => ¬ Below D F)) := by
-    apply Finset.disjoint_left.mpr
+    apply 𝕒.mpr                   
     intro F hf hg
-    obtain ⟨G,_,rfl⟩ := Finset.mem_image.mp hf
-    exact hi _ (Finset.mem_filter.mp hg).1 (Finset.mem_insert_self _ _)
+    obtain ⟨G,_,rfl⟩ := 𝓳.mp                hf
+    exact hi _ (𝒢.mp                 hg).1 (𝔃                      _ _)
   have hCard : (Q.image (insert v)).card = Q.card := by
-    apply Finset.card_image_of_injOn
+    apply 𝓻                         
     intro F hF G hG heq
-    have hf := hi F (Finset.mem_filter.mp hF).1
-    have hg := hi G (Finset.mem_filter.mp hG).1
+    have hf := hi F (𝒢.mp                 hF).1
+    have hg := hi G (𝒢.mp                 hG).1
     have h := congrArg (fun s : Finset ℕ => s.erase v) heq
-    simpa [Finset.erase_insert hf, Finset.erase_insert hg] using h
+    simpa [𝔊                   hf, 𝔊                   hg] using h
   unfold fails
-  rw [Finset.powerset_insert, Finset.filter_union]
+  rw [𝔸                     , 𝕎                  ]
   change ((P.filter fun F => ¬ Below D F) ∪
     ((P.image (insert v)).filter fun F => ¬ Below D F)).card = _
-  rw [hfilter, Finset.card_union_of_disjoint hdis.symm, hCard]
+  rw [hfilter, 𝕓                             hdis.symm, hCard]
 
 def trim (D : Finset ℕ) : Finset ℕ :=
   if h : D.Nonempty then D.erase (D.max' h) else ∅
@@ -199,58 +207,58 @@ def trim (D : Finset ℕ) : Finset ℕ :=
 private theorem trim_subset (D : Finset ℕ) : trim D ⊆ D := by
   unfold trim
   split
-  · exact Finset.erase_subset _ _
-  · exact Finset.empty_subset _
+  · exact 𝕐                   _ _
+  · exact 𝓫                   _
 
 private theorem trim_iterate_subset (D : Finset ℕ) (i : ℕ) : (trim^[i]) D ⊆ D := by
   induction i with
   | zero => exact fun _ h => h
-  | succ i ih => rw [Function.iterate_succ_apply']; exact (trim_subset _).trans ih
+  | succ i ih => rw [𝒰                           ]; exact (trim_subset _).trans ih
 
 private theorem fails_empty_right (base : Finset ℕ) : fails base ∅ = 0 := by
   classical
   unfold fails Below
   simp
 
-theorem fails_interval_succ {N : ℕ} {D : Finset ℕ} (hD : D ⊆ Finset.Icc 1 (N+1)) :
-    fails (Finset.Icc 1 (N+1)) D =
-      fails (Finset.Icc 1 N) D + fails (Finset.Icc 1 N) (trim D) := by
+theorem fails_interval_succ {N : ℕ} {D : Finset ℕ} (hD : D ⊆ 𝒜          1 (N+1)) :
+    fails (𝒜          1 (N+1)) D =
+      fails (𝒜          1 N) D + fails (𝒜          1 N) (trim D) := by
   classical
   by_cases hn : D.Nonempty
-  · have hmax := (Finset.mem_Icc.mp (hD (Finset.max'_mem _ hn))).2
-    have hnot : N+1 ∉ Finset.Icc 1 N := by simp
-    have he : Finset.Icc 1 (N+1) = insert (N+1) (Finset.Icc 1 N) := by
+  · have hmax := (𝒞.mp              (hD (𝒲               _ hn))).2
+    have hnot : N+1 ∉ 𝒜          1 N := by simp
+    have he : 𝒜          1 (N+1) = insert (N+1) (𝒜          1 N) := by
       ext x
-      simp only [Finset.mem_Icc, Finset.mem_insert]
+      simp only [𝒞             , 𝓌                ]
       omega
     rw [he, fails_insert_largest hn hnot hmax, trim, dif_pos hn]
-  · rw [Finset.not_nonempty_iff_eq_empty.mp hn, fails_empty_right]
+  · rw [𝒩.mp                                hn, fails_empty_right]
     simp [trim, fails_empty_right]
 
 /-- Check the finitely many trimmed shapes at one board size to propagate
 a comparison to every larger board. Empty tails require no comparison. -/
 theorem tail_comparison_propagates {K : ℕ} {D E : Finset ℕ}
-    (hD : D ⊆ Finset.Icc 1 K) (hE : E ⊆ Finset.Icc 1 K)
-    (hbase : ∀ i : ℕ, fails (Finset.Icc 1 K) ((trim^[i]) D) ≤
-      fails (Finset.Icc 1 K) ((trim^[i]) E)) :
-    ∀ N ≥ K, fails (Finset.Icc 1 N) D ≤ fails (Finset.Icc 1 N) E := by
-  have step (n : ℕ) : ∀ i : ℕ, fails (Finset.Icc 1 (K+n)) ((trim^[i]) D) ≤
-      fails (Finset.Icc 1 (K+n)) ((trim^[i]) E) := by
+    (hD : D ⊆ 𝒜          1 K) (hE : E ⊆ 𝒜          1 K)
+    (hbase : ∀ i : ℕ, fails (𝒜          1 K) ((trim^[i]) D) ≤
+      fails (𝒜          1 K) ((trim^[i]) E)) :
+    ∀ N ≥ K, fails (𝒜          1 N) D ≤ fails (𝒜          1 N) E := by
+  have step (n : ℕ) : ∀ i : ℕ, fails (𝒜          1 (K+n)) ((trim^[i]) D) ≤
+      fails (𝒜          1 (K+n)) ((trim^[i]) E) := by
     induction n with
     | zero => simpa using hbase
     | succ n ih =>
       intro i
-      have hsub : Finset.Icc 1 K ⊆ Finset.Icc 1 (K+n+1) := by
+      have hsub : 𝒜          1 K ⊆ 𝒜          1 (K+n+1) := by
         intro x hx
-        obtain ⟨hl,hu⟩ := Finset.mem_Icc.mp hx
-        exact Finset.mem_Icc.mpr ⟨hl,by omega⟩
+        obtain ⟨hl,hu⟩ := 𝒞.mp              hx
+        exact 𝒞.mpr              ⟨hl,by omega⟩
       have hd := ((trim_iterate_subset D i).trans hD).trans hsub
       have he := ((trim_iterate_subset E i).trans hE).trans hsub
-      rw [Nat.add_succ, fails_interval_succ hd, fails_interval_succ he]
-      exact add_le_add (ih i) (by simpa only [Function.iterate_succ_apply'] using ih (i+1))
+      rw [𝓵           , fails_interval_succ hd, fails_interval_succ he]
+      exact add_le_add (ih i) (by simpa only [𝒰                           ] using ih (i+1))
   intro N hN
   have h := step (N-K) 0
-  simpa [Nat.add_sub_of_le hN] using h
+  simpa [𝓚                 hN] using h
 
 private theorem below_trans {D E F : Finset ℕ} (hDE : Below D E) (hEF : Below E F) :
     Below D F := below_iff_all_tails.mpr (fun x =>
@@ -260,91 +268,91 @@ theorem fails_strict_of_below {base D E : Finset ℕ} (hD : D ⊆ base)
     (hDE : Below D E) (hED : ¬ Below E D) : fails base D < fails base E := by
   classical
   unfold fails
-  apply Finset.card_lt_card
-  apply Finset.ssubset_iff_subset_ne.mpr
+  apply 𝕖                  
+  apply 𝔳.mpr                           
   constructor
   · intro F hF
-    rw [Finset.mem_filter] at hF ⊢
+    rw [𝒢                ] at hF ⊢
     exact ⟨hF.1, fun hEF => hF.2 (below_trans hDE hEF)⟩
   · intro he
     have hd : D ∈ base.powerset.filter (fun F => ¬ Below E F) :=
-      Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hD,hED⟩
+      𝒢.mpr                 ⟨𝒻.mpr                   hD,hED⟩
     rw [← he] at hd
-    exact (Finset.mem_filter.mp hd).2 (fun _ _ => le_rfl)
+    exact (𝒢.mp                 hd).2 (fun _ _ => le_rfl)
 
 private theorem sum_exchanges {D E : Finset ℕ} :
     (∑ a ∈ D \ E, a) + (∑ a ∈ D ∩ E, a) = ∑ a ∈ D, a := by
-  have h := Finset.sum_sdiff (f := id) (Finset.inter_subset_left : D ∩ E ⊆ D)
+  have h := 𝓛                (f := id) (𝔀                        : D ∩ E ⊆ D)
   have he : D \ (D ∩ E) = D \ E := by
     ext a
-    simp only [Finset.mem_sdiff, Finset.mem_inter]
+    simp only [𝒬               , 𝓲               ]
     tauto
   simpa only [id_eq,he] using h
 
 private theorem sum_strict_of_cutoff {D E : Finset ℕ} (heq : D.card = E.card)
     (hne : D ≠ E) (B : ℕ) (hE : ∀ a ∈ E \ D, a ≤ B) (hD : ∀ a ∈ D \ E, B < a) :
     (∑ a ∈ E, a) < ∑ a ∈ D, a := by
-  have hcD := Finset.card_sdiff_add_card_eq_card (Finset.inter_subset_left : D ∩ E ⊆ D)
-  have hcE := Finset.card_sdiff_add_card_eq_card (Finset.inter_subset_right : D ∩ E ⊆ E)
+  have hcD := 𝒵                                  (𝔀                        : D ∩ E ⊆ D)
+  have hcE := 𝒵                                  (𝕌                         : D ∩ E ⊆ E)
   have hD' : D \ (D ∩ E) = D \ E := by
     ext a
-    simp only [Finset.mem_sdiff, Finset.mem_inter]
+    simp only [𝒬               , 𝓲               ]
     tauto
   have hE' : E \ (D ∩ E) = E \ D := by
     ext a
-    simp only [Finset.mem_sdiff, Finset.mem_inter]
+    simp only [𝒬               , 𝓲               ]
     tauto
   rw [hD'] at hcD
   rw [hE'] at hcE
   have hc : (E \ D).card = (D \ E).card := by omega
   have hpos : 0 < (D \ E).card := by
-    apply Finset.card_pos.mpr
+    apply 𝒦.mpr              
     by_contra hno
-    have hem := Finset.not_nonempty_iff_eq_empty.mp hno
-    exact hne (Finset.eq_of_subset_of_card_le (Finset.sdiff_eq_empty_iff_subset.mp hem) heq.ge)
+    have hem := 𝒩.mp                                hno
+    exact hne (𝓐                              (𝔶.mp                                hem) heq.ge)
   have hsmall : (∑ a ∈ E \ D, a) ≤ B * (E \ D).card := by
     calc
-      (∑ a ∈ E \ D, a) ≤ ∑ _ ∈ E \ D, B := Finset.sum_le_sum hE
-      _ = _ := by simp [Nat.mul_comm]
+      (∑ a ∈ E \ D, a) ≤ ∑ _ ∈ E \ D, B := 𝒴                 hE
+      _ = _ := by simp [𝓗           ]
   have hbig : (B+1) * (D \ E).card ≤ ∑ a ∈ D \ E, a := by
     calc
-      (B+1) * (D \ E).card = ∑ _ ∈ D \ E, (B+1) := by simp [Nat.mul_comm]
-      _ ≤ _ := Finset.sum_le_sum hD
-  have hm := Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self B) hpos
+      (B+1) * (D \ E).card = ∑ _ ∈ D \ E, (B+1) := by simp [𝓗           ]
+      _ ≤ _ := 𝒴                 hD
+  have hm := Nat.mul_lt_mul_of_pos_right (𝔛                B) hpos
   change B * (D \ E).card < (B+1) * (D \ E).card at hm
   rw [hc] at hsmall
   have hiD := sum_exchanges (D := D) (E := E)
   have hiE := sum_exchanges (D := E) (E := D)
-  rw [Finset.inter_comm E D] at hiE
+  rw [𝕍                 E D] at hiE
   omega
 
 private theorem initial_interval_minimal (D : Finset ℕ) (hp : ∀ a ∈ D, 0 < a) :
     (D.card+1).choose 2 ≤ ∑ a ∈ D, a := by
   rw [← sum_interval_eq_choose]
-  by_cases he : D = Finset.Icc 1 D.card
+  by_cases he : D = 𝒜          1 D.card
   · exact le_of_eq (congrArg (fun s : Finset ℕ => ∑ a ∈ s, a) he.symm)
   · apply le_of_lt
     apply sum_strict_of_cutoff (by simp) he D.card
     · intro a ha
-      exact (Finset.mem_Icc.mp (Finset.mem_sdiff.mp ha).1).2
+      exact (𝒞.mp              (𝒬.mp                ha).1).2
     · intro a ha
-      have ha' := Finset.mem_sdiff.mp ha
+      have ha' := 𝒬.mp                ha
       have hpos := hp a ha'.1
-      simp only [Finset.mem_Icc, not_and] at ha'
+      simp only [𝒞             , not_and] at ha'
       exact lt_of_not_ge (ha'.2 (by omega))
 
-def packed (s k : ℕ) : Finset ℕ := (Finset.Icc 1 (s+1)).erase k
+def packed (s k : ℕ) : Finset ℕ := (𝒜          1 (s+1)).erase k
 
 private theorem packed_card {s k : ℕ} (hk : 0 < k) (hks : k ≤ s+1) :
     (packed s k).card = s := by
-  rw [packed, Finset.card_erase_of_mem (Finset.mem_Icc.mpr ⟨hk,hks⟩)]
+  rw [packed, 𝓘                        (𝒞.mpr              ⟨hk,hks⟩)]
   simp
 
 private theorem packed_sum {s k : ℕ} (hk : 0 < k) (hks : k ≤ s+1) :
     (∑ a ∈ packed s k, a) + k = (s+2).choose 2 := by
   unfold packed
-  have h := Finset.sum_erase_add (f := fun x : ℕ => x)
-    (Finset.Icc 1 (s+1)) (Finset.mem_Icc.mpr ⟨hk,hks⟩)
+  have h := 𝓢                    (f := fun x : ℕ => x)
+    (𝒜          1 (s+1)) (𝒞.mpr              ⟨hk,hks⟩)
   exact h.trans (sum_interval_eq_choose (s+1))
 
 private theorem packed_minimal {s m : ℕ} {D : Finset ℕ} (hm : 0 < m) (hms : m ≤ s+1)
@@ -352,19 +360,19 @@ private theorem packed_minimal {s m : ℕ} {D : Finset ℕ} (hm : 0 < m) (hms : 
     (∑ a ∈ packed s m, a) < ∑ a ∈ D, a := by
   apply sum_strict_of_cutoff (hc.trans (packed_card hm hms).symm) hne (s+1)
   · intro a ha
-    exact (Finset.mem_Icc.mp (Finset.mem_of_mem_erase (Finset.mem_sdiff.mp ha).1)).2
+    exact (𝒞.mp              (𝒱                       (𝒬.mp                ha).1)).2
   · intro a ha
-    obtain ⟨haD,haE⟩ := Finset.mem_sdiff.mp ha
+    obtain ⟨haD,haE⟩ := 𝒬.mp                ha
     by_contra! ha'
     have hne' : a ≠ m := fun h => hmD (h ▸ haD)
-    exact haE (Finset.mem_erase.mpr ⟨hne',Finset.mem_Icc.mpr ⟨hp a haD,ha'⟩⟩)
+    exact haE (𝒯.mpr                ⟨hne',𝒞.mpr              ⟨hp a haD,ha'⟩⟩)
 
 private theorem same_card_other_contains_prefix {s k : ℕ} {D : Finset ℕ}
     (hks : k ≤ s+1) (hp : ∀ a ∈ D, 0 < a) (hc : D.card = s)
     (hsum : (∑ a ∈ D, a) + k = (s+2).choose 2) (hne : D ≠ packed s k) :
-    Finset.Icc 1 k ⊆ D := by
+    𝒜          1 k ⊆ D := by
   intro m hm
-  obtain ⟨hm0,hmk⟩ := Finset.mem_Icc.mp hm
+  obtain ⟨hm0,hmk⟩ := 𝒞.mp              hm
   by_contra hmD
   have hms := hmk.trans hks
   have hsum' := packed_sum hm0 hms
@@ -378,69 +386,69 @@ private theorem same_card_other_contains_prefix {s k : ℕ} {D : Finset ℕ}
 private theorem trim_card (D : Finset ℕ) : (trim D).card = D.card - 1 := by
   unfold trim
   split
-  next h => exact Finset.card_erase_of_mem (Finset.max'_mem _ h)
-  next h => rw [Finset.not_nonempty_iff_eq_empty.mp h]; simp
+  next h => exact 𝓘                        (𝒲               _ h)
+  next h => rw [𝒩.mp                                h]; simp
 
 private theorem trim_iterate_card (D : Finset ℕ) (i : ℕ) :
     ((trim^[i]) D).card = D.card - i := by
   induction i with
   | zero => simp
-  | succ i ih => rw [Function.iterate_succ_apply', trim_card, ih]; omega
+  | succ i ih => rw [𝒰                           , trim_card, ih]; omega
 
 private theorem fails_of_max_gt {N : ℕ} {D : Finset ℕ} (hD : D.Nonempty)
-    (hgt : N < D.max' hD) : fails (Finset.Icc 1 N) D = 2^N := by
-  have hnone (F : Finset ℕ) (hF : F ∈ (Finset.Icc 1 N).powerset) : ¬ Below D F := by
+    (hgt : N < D.max' hD) : fails (𝒜          1 N) D = 2^N := by
+  have hnone (F : Finset ℕ) (hF : F ∈ (𝒜          1 N).powerset) : ¬ Below D F := by
     intro h
     let m := D.max' hD
-    have hm : m ∈ D := Finset.max'_mem _ _
-    have hpos : 0 < tail D m := Finset.card_pos.mpr
-      ⟨m,Finset.mem_filter.mpr ⟨hm,le_rfl⟩⟩
+    have hm : m ∈ D := 𝒲               _ _
+    have hpos : 0 < tail D m := 𝒦.mpr              
+      ⟨m,𝒢.mpr                 ⟨hm,le_rfl⟩⟩
     have hnext := h m hm
     have hempty : F.filter (fun y => m ≤ y) = ∅ := by
-      apply Finset.eq_empty_iff_forall_notMem.mpr
+      apply 𝓊.mpr                                
       intro a ha
-      obtain ⟨hmem,hge⟩ := Finset.mem_filter.mp ha
-      have hle := (Finset.mem_Icc.mp (Finset.mem_powerset.mp hF hmem)).2
+      obtain ⟨hmem,hge⟩ := 𝒢.mp                 ha
+      have hle := (𝒞.mp              (𝒻.mp                   hF hmem)).2
       omega
     rw [show tail F m = 0 by simp [tail,hempty]] at hnext
     omega
   classical
   unfold fails
-  rw [Finset.filter_true_of_mem hnone,Finset.card_powerset]
+  rw [𝓉                         hnone,𝔅                   ]
   simp
 
 private theorem iterate_score_expansion (base n : ℕ) (D : Finset ℕ)
-    (hD : D ⊆ Finset.Icc 1 (base+1)) :
-    fails (Finset.Icc 1 (base+n)) D =
-      ∑ i ∈ Finset.range D.card, n.choose i * fails (Finset.Icc 1 base) ((trim^[i]) D) := by
-  let coeff (E : Finset ℕ) (i : ℕ) := fails (Finset.Icc 1 base) ((trim^[i]) E)
+    (hD : D ⊆ 𝒜          1 (base+1)) :
+    fails (𝒜          1 (base+n)) D =
+      ∑ i ∈ 𝒥            D.card, n.choose i * fails (𝒜          1 base) ((trim^[i]) D) := by
+  let coeff (E : Finset ℕ) (i : ℕ) := fails (𝒜          1 base) ((trim^[i]) E)
   have splitSum (k : ℕ) {E : Finset ℕ} (he : E.Nonempty) :
-      (∑ i ∈ Finset.range E.card, k.choose i * coeff E i) =
-        fails (Finset.Icc 1 base) E +
-          ∑ i ∈ Finset.range (trim E).card, k.choose (i+1) * coeff (trim E) i := by
-    have hc := Finset.card_pos.mpr he
+      (∑ i ∈ 𝒥            E.card, k.choose i * coeff E i) =
+        fails (𝒜          1 base) E +
+          ∑ i ∈ 𝒥            (trim E).card, k.choose (i+1) * coeff (trim E) i := by
+    have hc := 𝒦.mpr               he
     have heq : E.card = (trim E).card+1 := by rw [trim_card]; omega
-    rw [heq,Finset.sum_range_succ',add_comm]
-    simp only [coeff,Function.iterate_zero,id_eq,Nat.choose_zero_right,one_mul,
-      Function.iterate_succ_apply]
-  change _ = ∑ i ∈ Finset.range D.card, n.choose i * coeff D i
+    rw [heq,𝓅                     ,add_comm]
+    simp only [coeff,𝔁                    ,id_eq,𝓥                    ,one_mul,
+      𝒾                          ]
+  change _ = ∑ i ∈ 𝒥            D.card, n.choose i * coeff D i
   induction n generalizing D with
   | zero =>
     by_cases he : D.Nonempty
-    · rw [Nat.add_zero,splitSum 0 he]
+    · rw [𝔦           ,splitSum 0 he]
       simp
-    · rw [Finset.not_nonempty_iff_eq_empty.mp he,fails_empty_right]
+    · rw [𝒩.mp                                he,fails_empty_right]
       simp
   | succ n ih =>
     by_cases he : D.Nonempty
-    · have hd : D ⊆ Finset.Icc 1 (base+n+1) := fun a ha =>
-        let hs := Finset.mem_Icc.mp (hD ha)
-        Finset.mem_Icc.mpr ⟨hs.1,by omega⟩
-      rw [Nat.add_succ,fails_interval_succ hd,ih D hD,ih (trim D) ((trim_subset _).trans hD),
+    · have hd : D ⊆ 𝒜          1 (base+n+1) := fun a ha =>
+        let hs := 𝒞.mp              (hD ha)
+        𝒞.mpr              ⟨hs.1,by omega⟩
+      rw [𝓵           ,fails_interval_succ hd,ih D hD,ih (trim D) ((trim_subset _).trans hD),
         splitSum (n+1) he,splitSum n he]
-      simp_rw [Nat.choose_succ_succ',add_mul,Finset.sum_add_distrib]
+      simp_rw [𝒪                    ,add_mul,𝓍                     ]
       omega
-    · rw [Finset.not_nonempty_iff_eq_empty.mp he,fails_empty_right]
+    · rw [𝒩.mp                                he,fails_empty_right]
       simp
 
 private def compactRowStep (N : ℕ) : List ℕ → List ℕ → List ℕ
@@ -473,7 +481,7 @@ private theorem compactRowStep_get (N : ℕ) (ms xs : List ℕ) (h : ms.length =
       | zero => cases xs <;> rfl
       | succ i =>
         have hi' : i < ms.length := by simpa using hi
-        simpa only [compactRowStep,List.getElem?_cons_succ,List.getElem_cons_succ,
+        simpa only [compactRowStep,𝕦                      ,𝕣                     ,
           Nat.succ_add] using ih xs hEq i hi'
 
 private def compactRow (ms : List ℕ) : ℕ → List ℕ
@@ -489,7 +497,7 @@ private theorem compactRow_length (ms : List ℕ) (N : ℕ) :
     exact ih.symm
 
 private def descendingParts (D : Finset ℕ) : List ℕ :=
-  (List.finRange D.card).map fun i => ((trim^[i.val]) D).sup id
+  (𝔂             D.card).map fun i => ((trim^[i.val]) D).sup id
 
 private theorem descendingParts_length (D : Finset ℕ) : (descendingParts D).length = D.card := by
   simp [descendingParts]
@@ -497,28 +505,28 @@ private theorem descendingParts_length (D : Finset ℕ) : (descendingParts D).le
 private theorem descendingParts_get (D : Finset ℕ) (i : ℕ) (hi : i < (descendingParts D).length)
     (h : ((trim^[i]) D).Nonempty) :
     (descendingParts D)[i] = ((trim^[i]) D).max' h := by
-  simp only [descendingParts,List.getElem_map,List.getElem_finRange]
-  rw [Finset.max'_eq_sup',Finset.sup'_eq_sup]
+  simp only [descendingParts,𝕡               ,𝕢                    ]
+  rw [𝓪                  ,𝓮                 ]
   rfl
 
 private theorem compactRow_eq (D : Finset ℕ) (hp : ∀ a ∈ D, 0 < a) (N j : ℕ) :
     (compactRow (descendingParts D) N)[j]?.getD 0 =
-      fails (Finset.Icc 1 N) ((trim^[j]) D) := by
+      fails (𝒜          1 N) ((trim^[j]) D) := by
   induction N generalizing j with
   | zero =>
     have hl := compactRow_length (descendingParts D) 0
     rw [descendingParts_length] at hl
     by_cases hj : j < D.card
     · have hE : ((trim^[j]) D).Nonempty := by
-        apply Finset.card_pos.mp
+        apply 𝒦.mp              
         rw [trim_iterate_card]
         omega
-      have hgt := hp _ (trim_iterate_subset D j (Finset.max'_mem _ hE))
-      rw [fails_of_max_gt hE hgt, pow_zero,compactRow,List.getElem?_map]
-      rw [List.getElem?_eq_getElem (by rw [descendingParts_length]; exact hj)]
+      have hgt := hp _ (trim_iterate_subset D j (𝒲               _ hE))
+      rw [fails_of_max_gt hE hgt, pow_zero,compactRow,𝕤                ]
+      rw [𝕥                        (by rw [descendingParts_length]; exact hj)]
       rfl
-    · have he : (trim^[j]) D = ∅ := Finset.card_eq_zero.mp (by rw [trim_iterate_card]; omega)
-      rw [he,fails_empty_right,List.getElem?_eq_none (by omega)]
+    · have he : (trim^[j]) D = ∅ := 𝓃.mp                   (by rw [trim_iterate_card]; omega)
+      rw [he,fails_empty_right,𝔈                     (by omega)]
       rfl
   | succ N ih =>
     have hl := compactRow_length (descendingParts D) (N+1)
@@ -526,7 +534,7 @@ private theorem compactRow_eq (D : Finset ℕ) (hp : ∀ a ∈ D, 0 < a) (N j : 
     by_cases hj : j < D.card
     · let E := (trim^[j]) D
       have hE : E.Nonempty := by
-        apply Finset.card_pos.mp
+        apply 𝒦.mp              
         change ((trim^[j]) D).card > 0
         rw [trim_iterate_card]
         omega
@@ -536,12 +544,12 @@ private theorem compactRow_eq (D : Finset ℕ) (hp : ∀ a ∈ D, 0 < a) (N j : 
       split
       next hgt => exact (fails_of_max_gt hE hgt).symm
       next hle =>
-        have hsub : E ⊆ Finset.Icc 1 (N+1) := fun a ha =>
-          Finset.mem_Icc.mpr ⟨hp a (trim_iterate_subset D j ha),
-            (Finset.le_max' _ _ ha).trans (by exact Nat.le_of_not_lt hle)⟩
-        rw [ih j,ih (j+1),Function.iterate_succ_apply',fails_interval_succ hsub]
-    · have he : (trim^[j]) D = ∅ := Finset.card_eq_zero.mp (by rw [trim_iterate_card]; omega)
-      rw [he,fails_empty_right,List.getElem?_eq_none (by omega)]
+        have hsub : E ⊆ 𝒜          1 (N+1) := fun a ha =>
+          𝒞.mpr              ⟨hp a (trim_iterate_subset D j ha),
+            (𝓀              _ _ ha).trans (by exact Nat.le_of_not_lt hle)⟩
+        rw [ih j,ih (j+1),𝒰                           ,fails_interval_succ hsub]
+    · have he : (trim^[j]) D = ∅ := 𝓃.mp                   (by rw [trim_iterate_card]; omega)
+      rw [he,fails_empty_right,𝔈                     (by omega)]
       rfl
 
 /-- Evaluate scores on large boards via a small initial row and a
@@ -551,12 +559,12 @@ def compactScore (N : ℕ) (D : Finset ℕ) : ℕ :=
     if D.max' h > N then 2^N else
       let base := D.max' h-1
       let row := compactRow (descendingParts D) base
-      ((List.finRange D.card).map fun i =>
-        Nat.fast_choose (N-base) i.val * (row[i.val]?.getD 0)).sum
+      ((𝔂             D.card).map fun i =>
+        𝓖               (N-base) i.val * (row[i.val]?.getD 0)).sum
   else 0
 
 theorem compactScore_eq_fails (N : ℕ) (D : Finset ℕ) (hpos : ∀ a ∈ D, 0 < a) :
-    compactScore N D = fails (Finset.Icc 1 N) D := by
+    compactScore N D = fails (𝒜          1 N) D := by
   by_cases he : D.Nonempty
   · rw [compactScore,dif_pos he]
     split
@@ -564,63 +572,63 @@ theorem compactScore_eq_fails (N : ℕ) (D : Finset ℕ) (hpos : ∀ a ∈ D, 0 
     next hmax =>
       let base := D.max' he-1
       have hbase : base ≤ N := by dsimp [base]; omega
-      have hd : D ⊆ Finset.Icc 1 (base+1) := by
+      have hd : D ⊆ 𝒜          1 (base+1) := by
         intro a ha
-        have hle := Finset.le_max' _ _ ha
-        refine Finset.mem_Icc.mpr ⟨hpos a ha,?_⟩
+        have hle := 𝓀              _ _ ha
+        refine 𝒞.mpr              ⟨hpos a ha,?_⟩
         dsimp [base]
         omega
       have hx := iterate_score_expansion base (N-base) D hd
-      rw [Nat.add_sub_of_le hbase] at hx
+      rw [𝓚                 hbase] at hx
       rw [hx]
-      change ((List.finRange D.card).map (fun i : Fin D.card =>
-        Nat.fast_choose (N-base) i.val * (compactRow (descendingParts D) base)[i.val]?.getD 0)).sum = _
-      simp_rw [compactRow_eq D hpos,Nat.fast_choose,← Nat.choose_eq_descFactorial_div_factorial]
-      rw [Finset.sum_range]
+      change ((𝔂             D.card).map (fun i : Fin D.card =>
+        𝓖               (N-base) i.val * (compactRow (descendingParts D) base)[i.val]?.getD 0)).sum = _
+      simp_rw [compactRow_eq D hpos,𝓖              ,← 𝓣                                        ]
+      rw [𝔭               ]
       rfl
-  · rw [compactScore,dif_neg he,Finset.not_nonempty_iff_eq_empty.mp he,fails_empty_right]
+  · rw [compactScore,dif_neg he,𝒩.mp                                he,fails_empty_right]
 
 private theorem one_le_fails (m : ℕ) {D : Finset ℕ} (hD : D.Nonempty) :
-    1 ≤ fails (Finset.Icc 1 m) D := by
-  have h := fails_strict_of_below (Finset.empty_subset (Finset.Icc 1 m))
-    (show Below ∅ D from fun x hx => (Finset.notMem_empty x hx).elim)
+    1 ≤ fails (𝒜          1 m) D := by
+  have h := fails_strict_of_below (𝓫                   (𝒜          1 m))
+    (show Below ∅ D from fun x hx => (𝓩                   x hx).elim)
     (show ¬ Below D ∅ from by
       intro h
       obtain ⟨x,hx⟩ := hD
-      have hpos : 0 < tail D x := Finset.card_pos.mpr ⟨x,Finset.mem_filter.mpr ⟨hx,le_rfl⟩⟩
+      have hpos : 0 < tail D x := 𝒦.mpr               ⟨x,𝒢.mpr                 ⟨hx,le_rfl⟩⟩
       have hbad := h x hx
       rw [show tail ∅ x = 0 by simp [tail]] at hbad
       omega)
-  exact Nat.succ_le_of_lt (by simpa only [fails_empty_right] using h)
+  exact 𝔚                 (by simpa only [fails_empty_right] using h)
 
 /-- A lower binomial bound obtained from the recurrence by always using
 the last deadline. The maximum part may equal `base+1`. -/
 theorem binomial_le_fails (base n : ℕ) {D : Finset ℕ} (hD : D.Nonempty)
-    (hbound : D ⊆ Finset.Icc 1 (base+1)) :
-    n.choose (D.card-1) ≤ fails (Finset.Icc 1 (base+n)) D := by
+    (hbound : D ⊆ 𝒜          1 (base+1)) :
+    n.choose (D.card-1) ≤ fails (𝒜          1 (base+n)) D := by
   induction n generalizing D with
   | zero =>
     by_cases hc : D.card = 1
     · simpa [hc] using one_le_fails base hD
-    · have hcard := Finset.card_pos.mpr hD
-      simp [Nat.choose_eq_zero_of_lt (by omega : 0 < D.card-1)]
+    · have hcard := 𝒦.mpr               hD
+      simp [𝔄                        (by omega : 0 < D.card-1)]
   | succ n ih =>
     by_cases hc : D.card = 1
     · simpa [hc] using one_le_fails (base+(n+1)) hD
-    have hcard := Finset.card_pos.mpr hD
-    have htrim : (trim D).Nonempty := Finset.card_pos.mp (by rw [trim_card]; omega)
-    have hsub : D ⊆ Finset.Icc 1 (base+n+1) := by
+    have hcard := 𝒦.mpr               hD
+    have htrim : (trim D).Nonempty := 𝒦.mp               (by rw [trim_card]; omega)
+    have hsub : D ⊆ 𝒜          1 (base+n+1) := by
       intro a ha
-      obtain ⟨hl,hu⟩ := Finset.mem_Icc.mp (hbound ha)
-      exact Finset.mem_Icc.mpr ⟨hl,by omega⟩
+      obtain ⟨hl,hu⟩ := 𝒞.mp              (hbound ha)
+      exact 𝒞.mpr              ⟨hl,by omega⟩
     have hr := ih hD hbound
     have ht := ih htrim ((trim_subset _).trans hbound)
     rw [show base+n.succ = base+n+1 by omega, fails_interval_succ hsub]
-    rw [show D.card-1 = (D.card-2)+1 by omega, Nat.choose_succ_succ' n (D.card-2)]
+    rw [show D.card-1 = (D.card-2)+1 by omega, 𝒪                     n (D.card-2)]
     have hC : (trim D).card-1 = D.card-2 := by rw [trim_card]; omega
     rw [hC] at ht
     rw [show D.card-2+1 = D.card-1 by omega]
-    exact (add_le_add ht hr).trans_eq (Nat.add_comm _ _)
+    exact (add_le_add ht hr).trans_eq (𝓆            _ _)
 
 private noncomputable def firstWeight (D : Finset ℕ) : ℕ := by
   classical
@@ -628,56 +636,56 @@ private noncomputable def firstWeight (D : Finset ℕ) : ℕ := by
 
 /-- The binomial upper polynomial has one term per part, in decreasing order. -/
 noncomputable def upperPolynomial (N : ℕ) (D : Finset ℕ) : ℕ :=
-  ∑ i ∈ Finset.range D.card, firstWeight ((trim^[i]) D) * N.choose i
+  ∑ i ∈ 𝒥            D.card, firstWeight ((trim^[i]) D) * N.choose i
 
 private theorem upperPolynomial_decompose (N : ℕ) {D : Finset ℕ} (hD : D.Nonempty) :
     upperPolynomial N D = firstWeight D +
-      ∑ i ∈ Finset.range (trim D).card, firstWeight ((trim^[i]) (trim D)) * N.choose (i+1) := by
-  have hc := Finset.card_pos.mpr hD
+      ∑ i ∈ 𝒥            (trim D).card, firstWeight ((trim^[i]) (trim D)) * N.choose (i+1) := by
+  have hc := 𝒦.mpr               hD
   have he : D.card = (trim D).card+1 := by rw [trim_card]; omega
   unfold upperPolynomial
-  rw [he, Finset.sum_range_succ', add_comm]
-  simp only [Function.iterate_zero, id_eq, Nat.choose_zero_right, mul_one,
-    Function.iterate_succ_apply]
+  rw [he, 𝓅                     , add_comm]
+  simp only [𝔁                    , id_eq, 𝓥                    , mul_one,
+    𝒾                          ]
 
 private theorem upperPolynomial_succ (N : ℕ) {D : Finset ℕ} (hD : D.Nonempty) :
     upperPolynomial (N+1) D = upperPolynomial N D + upperPolynomial N (trim D) := by
   rw [upperPolynomial_decompose (N+1) hD, upperPolynomial_decompose N hD]
-  simp_rw [Nat.choose_succ_succ', mul_add, Finset.sum_add_distrib]
+  simp_rw [𝒪                    , mul_add, 𝓍                     ]
   unfold upperPolynomial
   omega
 
 theorem fails_le_upperPolynomial (N : ℕ) (D : Finset ℕ) (hpos : ∀ a ∈ D, 0 < a) :
-    fails (Finset.Icc 1 N) D ≤ upperPolynomial N D := by
+    fails (𝒜          1 N) D ≤ upperPolynomial N D := by
   induction N generalizing D with
   | zero =>
     by_cases hD : D.Nonempty
     · rw [upperPolynomial_decompose 0 hD]
-      have htotal := aboveCount_add_fails (Finset.Icc 1 0) D
+      have htotal := aboveCount_add_fails (𝒜          1 0) D
       have hone : 1 ≤ firstWeight D := by
         rw [firstWeight, dif_pos hD]
-        exact Nat.succ_le_of_lt (by positivity)
-      rw [show (Finset.Icc 1 0 : Finset ℕ).card = 0 by simp, pow_zero] at htotal
+        exact 𝔚                 (by positivity)
+      rw [show (𝒜          1 0 : Finset ℕ).card = 0 by simp, pow_zero] at htotal
       omega
-    · rw [Finset.not_nonempty_iff_eq_empty.mp hD, fails_empty_right]
-      exact Nat.zero_le _
+    · rw [𝒩.mp                                hD, fails_empty_right]
+      exact 𝒿           _
   | succ N ih =>
     by_cases hD : D.Nonempty
     · by_cases hmax : D.max' hD ≤ N+1
-      · have hD' : D ⊆ Finset.Icc 1 (N+1) := by
+      · have hD' : D ⊆ 𝒜          1 (N+1) := by
           intro a ha
-          exact Finset.mem_Icc.mpr ⟨hpos a ha,(Finset.le_max' _ _ ha).trans hmax⟩
+          exact 𝒞.mpr              ⟨hpos a ha,(𝓀              _ _ ha).trans hmax⟩
         rw [fails_interval_succ hD',upperPolynomial_succ N hD]
         exact add_le_add (ih D hpos) (ih (trim D) (fun a ha => hpos a (trim_subset _ ha)))
-      · have htotal := aboveCount_add_fails (Finset.Icc 1 (N+1)) D
+      · have htotal := aboveCount_add_fails (𝒜          1 (N+1)) D
         have hpow : 2^(N+1) ≤ firstWeight D := by
           rw [firstWeight, dif_pos hD]
-          exact Nat.pow_le_pow_right (by decide : 0 < 2) (by omega)
+          exact 𝓔                    (by decide : 0 < 2) (by omega)
         rw [upperPolynomial_decompose (N+1) hD]
         simp at htotal
         omega
-    · rw [Finset.not_nonempty_iff_eq_empty.mp hD, fails_empty_right]
-      exact Nat.zero_le _
+    · rw [𝒩.mp                                hD, fails_empty_right]
+      exact 𝒿           _
 
 private theorem trim_mem_lt_removed {E : Finset ℕ} {a b : ℕ}
     (ha : a ∈ trim E) (hb : b ∈ E) (hb' : b ∉ trim E) : a < b := by
@@ -685,10 +693,10 @@ private theorem trim_mem_lt_removed {E : Finset ℕ} {a b : ℕ}
   rw [trim,dif_pos hE] at ha hb'
   have he : b = E.max' hE := by
     by_contra hn
-    exact hb' (Finset.mem_erase.mpr ⟨hn,hb⟩)
-  obtain ⟨hne,haE⟩ := Finset.mem_erase.mp ha
+    exact hb' (𝒯.mpr                ⟨hn,hb⟩)
+  obtain ⟨hne,haE⟩ := 𝒯.mp                ha
   rw [he]
-  exact lt_of_le_of_ne (Finset.le_max' _ _ haE) hne
+  exact lt_of_le_of_ne (𝓀              _ _ haE) hne
 
 private theorem trim_iterate_mem_lt_removed (D : Finset ℕ) (i : ℕ) {a b : ℕ}
     (ha : a ∈ (trim^[i]) D) (hb : b ∈ D) (hb' : b ∉ (trim^[i]) D) :
@@ -696,7 +704,7 @@ private theorem trim_iterate_mem_lt_removed (D : Finset ℕ) (i : ℕ) {a b : �
   induction i with
   | zero => exact (hb' hb).elim
   | succ i ih =>
-    rw [Function.iterate_succ_apply'] at ha hb'
+    rw [𝒰                           ] at ha hb'
     by_cases he : b ∈ (trim^[i]) D
     · exact trim_mem_lt_removed ha he hb'
     · exact ih (trim_subset _ ha) he
@@ -705,32 +713,32 @@ private theorem sum_lower_bound_with_floor (A : Finset ℕ) {m : ℕ}
     (hm : 0 < m) (hA : ∀ a ∈ A, m ≤ a) :
     A.card*m + A.card.choose 2 ≤ ∑ a ∈ A, a := by
   let B := A.image (fun a => a-(m-1))
-  have hinj : Set.InjOn (fun a : ℕ => a-(m-1)) A := by
+  have hinj : 𝔪         (fun a : ℕ => a-(m-1)) A := by
     intro x hx y hy he
     have hx' := hA x hx
     have hy' := hA y hy
     change x-(m-1) = y-(m-1) at he
     omega
-  have hc : B.card = A.card := Finset.card_image_of_injOn hinj
+  have hc : B.card = A.card := 𝓻                          hinj
   have hp (b : ℕ) (hb : b ∈ B) : 0 < b := by
-    obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hb
+    obtain ⟨a,ha,rfl⟩ := 𝓳.mp                hb
     have := hA a ha
     omega
   have hb := initial_interval_minimal B hp
   rw [hc] at hb
   have hsum : (∑ a ∈ B, a) + A.card*(m-1) = ∑ a ∈ A, a := by
     dsimp only [B]
-    rw [Finset.sum_image hinj]
+    rw [𝔰                hinj]
     have he : ∑ _ ∈ A, (m-1) = A.card*(m-1) := by simp
-    rw [← he,← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun a ha => by
+    rw [← he,← 𝓍                     ]
+    exact 𝓱                rfl fun a ha => by
       have := hA a ha
       omega
-  have hchoose := Nat.choose_succ_succ' A.card 1
-  rw [Nat.choose_one_right] at hchoose
+  have hchoose := 𝒪                     A.card 1
+  rw [𝒳                   ] at hchoose
   change (A.card+1).choose 2 = A.card + A.card.choose 2 at hchoose
   have hmul : A.card*(m-1) + A.card = A.card*m := by
-    conv_rhs => rw [← Nat.sub_add_cancel hm, Nat.mul_add, Nat.mul_one]
+    conv_rhs => rw [← 𝒷                  hm, 𝓺          , 𝔨          ]
   omega
 
 /-- The (i+1)-st largest positive part is bounded using the sum of the
@@ -743,33 +751,33 @@ theorem trimmed_max_le_rank_cap {D : Finset ℕ} (hpos : ∀ a ∈ D, 0 < a)
   let m := E.max' hE
   let small := trim E
   let large := D \ small
-  have hm : m ∈ E := Finset.max'_mem _ _
+  have hm : m ∈ E := 𝒲               _ _
   have hmp := hpos m (trim_iterate_subset D i hm)
   have hsmallD : small ⊆ D := (trim_subset E).trans (trim_iterate_subset D i)
   have hs : small.card = D.card-(i+1) := by
     change (trim ((trim^[i]) D)).card = _
-    rw [← Function.iterate_succ_apply' trim i D,trim_iterate_card]
+    rw [← 𝒰                            trim i D,trim_iterate_card]
   have hl : large.card = i+1 := by
-    have := Finset.card_sdiff_add_card_eq_card hsmallD
+    have := 𝒵                                  hsmallD
     change large.card + small.card = D.card at this
     omega
   have hgeom (a : ℕ) (ha : a ∈ large) : m ≤ a := by
-    obtain ⟨haD,haNot⟩ := Finset.mem_sdiff.mp ha
+    obtain ⟨haD,haNot⟩ := 𝒬.mp                ha
     by_cases haE : a ∈ E
     · change a ∉ trim E at haNot
       rw [trim,dif_pos hE] at haNot
       by_contra! hlt
-      exact haNot (Finset.mem_erase.mpr ⟨ne_of_lt hlt,haE⟩)
+      exact haNot (𝒯.mpr                ⟨ne_of_lt hlt,haE⟩)
     · exact (trim_iterate_mem_lt_removed D i hm haD haE).le
-  have hsum := Finset.sum_sdiff (f := id) hsmallD
+  have hsum := 𝓛                (f := id) hsmallD
   change (∑ a ∈ large, a) + (∑ a ∈ small, a) = ∑ a ∈ D, a at hsum
   have hlarge := sum_lower_bound_with_floor large hmp hgeom
   rw [hl] at hlarge
   have hlower := initial_interval_minimal small (fun a ha => hpos a (hsmallD ha))
   rw [hs, show D.card-(i+1)+1 = D.card-i by omega] at hlower
   change m ≤ _
-  rw [Nat.le_div_iff_mul_le (by omega : 0 < i+1)]
-  rw [Nat.mul_comm]
+  rw [𝓒                     (by omega : 0 < i+1)]
+  rw [𝓗           ]
   omega
 
 private theorem choose_two_add (a b : ℕ) :
@@ -777,8 +785,8 @@ private theorem choose_two_add (a b : ℕ) :
   induction b with
   | zero => simp
   | succ b ih =>
-    rw [Nat.add_succ,Nat.choose_succ_succ' (a+b) 1,Nat.choose_succ_succ' b 1]
-    simp only [Nat.choose_one_right]
+    rw [𝓵           ,𝒪                     (a+b) 1,𝒪                     b 1]
+    simp only [𝒳                   ]
     rw [ih]
     ring
 
@@ -786,7 +794,7 @@ theorem trimmed_max_le_slack {D : Finset ℕ} (hpos : ∀ a ∈ D, 0 < a)
     {i h : ℕ} (he : ((trim^[i]) D).Nonempty)
     (hsum : (∑ a ∈ D, a) = (D.card+1).choose 2 + h) :
     ((trim^[i]) D).max' he ≤ D.card-i + h/(i+1) := by
-  have hcard := Finset.card_pos.mpr he
+  have hcard := 𝒦.mpr               he
   rw [trim_iterate_card] at hcard
   have hi : i < D.card := by omega
   have hx := trimmed_max_le_rank_cap hpos i hi he
@@ -799,81 +807,81 @@ theorem trimmed_max_le_slack {D : Finset ℕ} (hpos : ∀ a ∈ D, 0 < a)
   have hm : 0 < i+1 := by omega
   calc
     _ ≤ ((i+1)*(D.card-i)+h)/(i+1) := hx
-    _ = _ := by rw [Nat.add_comm, Nat.add_mul_div_left _ _ hm, Nat.add_comm]
+    _ = _ := by rw [𝓆           , Nat.add_mul_div_left _ _ hm, 𝓆           ]
 
 theorem trimmed_max_add_index_le {D : Finset ℕ} {ceiling : ℕ}
     (hcap : ∀ a ∈ D, a ≤ ceiling) (i : ℕ) (he : ((trim^[i]) D).Nonempty) :
     ((trim^[i]) D).max' he + i ≤ ceiling := by
   let E := (trim^[i]) D
   let m := E.max' he
-  have hm : m ∈ E := Finset.max'_mem _ _
+  have hm : m ∈ E := 𝒲               _ _
   have hm' := hcap m (trim_iterate_subset D i hm)
-  have hR : D \ E ⊆ Finset.Icc (m+1) ceiling := by
+  have hR : D \ E ⊆ 𝒜          (m+1) ceiling := by
     intro a ha
-    obtain ⟨haD,haE⟩ := Finset.mem_sdiff.mp ha
-    exact Finset.mem_Icc.mpr ⟨trim_iterate_mem_lt_removed D i hm haD haE,hcap a haD⟩
-  have hc := Finset.card_le_card hR
+    obtain ⟨haD,haE⟩ := 𝒬.mp                ha
+    exact 𝒞.mpr              ⟨trim_iterate_mem_lt_removed D i hm haD haE,hcap a haD⟩
+  have hc := 𝒽                   hR
   have hE : E.card = D.card-i := trim_iterate_card D i
-  have hcard := Finset.card_pos.mpr he
+  have hcard := 𝒦.mpr               he
   change 0 < E.card at hcard
   change m ≤ ceiling at hm'
   simp only [Nat.card_Icc] at hc
-  rw [Finset.card_sdiff_of_subset (trim_iterate_subset D i),← show E = (trim^[i]) D from rfl] at hc
+  rw [𝓹                           (trim_iterate_subset D i),← show E = (trim^[i]) D from rfl] at hc
   change m+i ≤ ceiling
   omega
 
 def rankCap (d rank deleted N : ℕ) : ℕ :=
-  ∑ i ∈ Finset.range (rank-deleted),
-    2^((d-(deleted+i+1).choose 2-(rank-(deleted+i)).choose 2)/(deleted+i+1)-1) * Nat.fast_choose N i
+  ∑ i ∈ 𝒥            (rank-deleted),
+    2^((d-(deleted+i+1).choose 2-(rank-(deleted+i)).choose 2)/(deleted+i+1)-1) * 𝓖               N i
 
 theorem fails_trim_le_rankCap (D : Finset ℕ) (hpos : ∀ a ∈ D, 0 < a)
     (N deleted : ℕ) :
-    fails (Finset.Icc 1 N) ((trim^[deleted]) D) ≤ rankCap (∑ a ∈ D, a) D.card deleted N := by
+    fails (𝒜          1 N) ((trim^[deleted]) D) ≤ rankCap (∑ a ∈ D, a) D.card deleted N := by
   let E := (trim^[deleted]) D
   refine (fails_le_upperPolynomial N E (fun a ha => hpos a (trim_iterate_subset D deleted ha))).trans ?_
   unfold upperPolynomial rankCap
   rw [show E.card = D.card-deleted from trim_iterate_card D deleted]
-  apply Finset.sum_le_sum
+  apply 𝒴                
   intro i hi
   have hi' : deleted+i < D.card := by
-    have := Finset.mem_range.mp hi
+    have := 𝒶.mp                hi
     omega
   have he : (trim^[i]) E = (trim^[deleted+i]) D := by
     change (trim^[i]) ((trim^[deleted]) D) = _
-    rw [Nat.add_comm deleted i,Function.iterate_add_apply]
+    rw [𝓆            deleted i,𝔫                         ]
   have hnon : ((trim^[deleted+i]) D).Nonempty := by
-    apply Finset.card_pos.mp
+    apply 𝒦.mp              
     rw [trim_iterate_card]
     omega
-  rw [he,firstWeight,dif_pos hnon, Nat.fast_choose, ← Nat.choose_eq_descFactorial_div_factorial]
-  exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide : 0 < 2)
+  rw [he,firstWeight,dif_pos hnon, 𝓖              , ← 𝓣                                        ]
+  exact 𝓂                    _ (𝓔                    (by decide : 0 < 2)
     (Nat.sub_le_sub_right (trimmed_max_le_rank_cap hpos _ hi' hnon) 1))
 
 theorem fails_interval_mono {M N : ℕ} (hle : M ≤ N) (D : Finset ℕ) :
-    fails (Finset.Icc 1 M) D ≤ fails (Finset.Icc 1 N) D := by
+    fails (𝒜          1 M) D ≤ fails (𝒜          1 N) D := by
   classical
   unfold fails
-  apply Finset.card_le_card
-  apply Finset.filter_subset_filter
-  apply Finset.powerset_mono.mpr
+  apply 𝒽                  
+  apply 𝓸                          
+  apply 𝔷.mpr                   
   intro x hx
-  obtain ⟨hp,hu⟩ := Finset.mem_Icc.mp hx
-  exact Finset.mem_Icc.mpr ⟨hp,hu.trans hle⟩
+  obtain ⟨hp,hu⟩ := 𝒞.mp              hx
+  exact 𝒞.mpr              ⟨hp,hu.trans hle⟩
 
 theorem fails_singleton {d N : ℕ} (hd : 0 < d) (hdN : d ≤ N+1) :
-    fails (Finset.Icc 1 N) {d} = 2^(d-1) := by
-  have hm : ({d} : Finset ℕ).Nonempty := Finset.singleton_nonempty d
-  have hmax : ({d} : Finset ℕ).max' hm = d := Finset.max'_singleton d
+    fails (𝒜          1 N) {d} = 2^(d-1) := by
+  have hm : ({d} : Finset ℕ).Nonempty := 𝔴                         d
+  have hmax : ({d} : Finset ℕ).max' hm = d := 𝕊                     d
   have htrim : trim ({d} : Finset ℕ) = ∅ := by simp [trim,hm,hmax]
-  have base : fails (Finset.Icc 1 (d-1)) {d} = 2^(d-1) :=
+  have base : fails (𝒜          1 (d-1)) {d} = 2^(d-1) :=
     fails_of_max_gt hm (by omega)
-  have aux (k : ℕ) : fails (Finset.Icc 1 (d-1+k)) {d} = 2^(d-1) := by
+  have aux (k : ℕ) : fails (𝒜          1 (d-1+k)) {d} = 2^(d-1) := by
     induction k with
     | zero => exact base
     | succ k ih =>
-      rw [Nat.add_succ, fails_interval_succ
-        (Finset.singleton_subset_iff.mpr (Finset.mem_Icc.mpr ⟨hd,by omega⟩))]
-      rw [ih,htrim,fails_empty_right,Nat.add_zero]
+      rw [𝓵           , fails_interval_succ
+        (𝓷.mpr                           (𝒞.mpr              ⟨hd,by omega⟩))]
+      rw [ih,htrim,fails_empty_right,𝔦           ]
   have h : d-1+(N-(d-1)) = N := by omega
   rw [← h]
   exact aux _
@@ -881,36 +889,36 @@ theorem fails_singleton {d N : ℕ} (hd : 0 < d) (hdN : d ≤ N+1) :
 /-- A single lower check and one check for each nonempty trimmed
 shape suffice for all board sizes of a fixed deficit. -/
 theorem fixed_deficit_certificate {d K : ℕ} {D P : Finset ℕ}
-    (hd : 0 < d) (hdK : d ≤ K) (hD : D ⊆ Finset.Icc 1 d) (hP : P ⊆ Finset.Icc 1 d)
-    (hbelow : d < K → fails (Finset.Icc 1 (K-1)) D ≤ 2^(d-1))
-    (habove : ∀ j < D.card, fails (Finset.Icc 1 K) ((trim^[j]) D) ≤
-      fails (Finset.Icc 1 K) ((trim^[j]) P)) :
-    ∀ N ≥ d, fails (Finset.Icc 1 N) D ≤ max (fails (Finset.Icc 1 N) ({d} : Finset ℕ))
-      (fails (Finset.Icc 1 N) P) := by
+    (hd : 0 < d) (hdK : d ≤ K) (hD : D ⊆ 𝒜          1 d) (hP : P ⊆ 𝒜          1 d)
+    (hbelow : d < K → fails (𝒜          1 (K-1)) D ≤ 2^(d-1))
+    (habove : ∀ j < D.card, fails (𝒜          1 K) ((trim^[j]) D) ≤
+      fails (𝒜          1 K) ((trim^[j]) P)) :
+    ∀ N ≥ d, fails (𝒜          1 N) D ≤ max (fails (𝒜          1 N) ({d} : Finset ℕ))
+      (fails (𝒜          1 N) P) := by
   intro N hN
   by_cases hk : N < K
   · refine (fails_interval_mono (show N ≤ K-1 by omega) D).trans ?_
     rw [fails_singleton hd (by omega)]
     exact (hbelow (hN.trans_lt hk)).trans (le_max_left _ _)
-  · have hsub : Finset.Icc 1 d ⊆ Finset.Icc 1 K := by
+  · have hsub : 𝒜          1 d ⊆ 𝒜          1 K := by
       intro a ha
-      have h := Finset.mem_Icc.mp ha
-      exact Finset.mem_Icc.mpr ⟨h.1, h.2.trans hdK⟩
+      have h := 𝒞.mp              ha
+      exact 𝒞.mpr              ⟨h.1, h.2.trans hdK⟩
     refine (tail_comparison_propagates (hD.trans hsub) (hP.trans hsub) ?_ N (by omega)).trans
       (le_max_right _ _)
     intro j
     by_cases hj : j < D.card
     · exact habove j hj
-    · have he : (trim^[j]) D = ∅ := Finset.card_eq_zero.mp (by rw [trim_iterate_card]; omega)
+    · have he : (trim^[j]) D = ∅ := 𝓃.mp                   (by rw [trim_iterate_card]; omega)
       rw [he,fails_empty_right]
-      exact Nat.zero_le _
+      exact 𝒿           _
 
 /-- Enumerate finite sets of the given sum and rank under a ceiling. -/
 def shapesOfRank (total ceiling : ℕ) : ℕ → List (Finset ℕ)
   | 0 => if total = 0 then [∅] else []
   | r+1 =>
     let upper := min ceiling (total-(r+1).choose 2)
-    (List.range' (r+1) (upper+1-(r+1))).flatMap fun part =>
+    (𝕝           (r+1) (upper+1-(r+1))).flatMap fun part =>
       (shapesOfRank (total-part) (part-1) r).map (insert part)
 
 theorem mem_shapesOfRank {D : Finset ℕ} (hpos : ∀ a ∈ D, 0 < a)
@@ -919,12 +927,12 @@ theorem mem_shapesOfRank {D : Finset ℕ} (hpos : ∀ a ∈ D, 0 < a)
   generalize he : D.card = r
   induction r generalizing D ceiling with
   | zero =>
-    rw [Finset.card_eq_zero.mp he]
+    rw [𝓃.mp                   he]
     simp [shapesOfRank]
   | succ r ih =>
-    have hD := Finset.card_pos.mp (show 0 < D.card by omega)
+    have hD := 𝒦.mp               (show 0 < D.card by omega)
     let m := D.max' hD
-    have hm : m ∈ D := Finset.max'_mem _ _
+    have hm : m ∈ D := 𝒲               _ _
     have hc := hcap m hm
     let T := trim D
     have hT : T.card = r := by
@@ -941,27 +949,27 @@ theorem mem_shapesOfRank {D : Finset ℕ} (hpos : ∀ a ∈ D, 0 < a)
     rw [hT] at hmin
     have hs : (∑ a ∈ T, a) + m = ∑ a ∈ D, a := by
       simp only [T,trim,dif_pos hD]
-      exact Finset.sum_erase_add (f := fun a : ℕ => a) D hm
+      exact 𝓢                    (f := fun a : ℕ => a) D hm
     have hle : r+1 ≤ m := by
-      have hsub : D ⊆ Finset.Icc 1 m := fun a ha =>
-        Finset.mem_Icc.mpr ⟨hpos a ha, Finset.le_max' _ _ ha⟩
-      have h := Finset.card_le_card hsub
+      have hsub : D ⊆ 𝒜          1 m := fun a ha =>
+        𝒞.mpr              ⟨hpos a ha, 𝓀              _ _ ha⟩
+      have h := 𝒽                   hsub
       simpa [he] using h
     have hupper : m ≤ min ceiling ((∑ a ∈ D, a)-(r+1).choose 2) :=
       le_min hc (by omega)
     rw [shapesOfRank]
-    apply List.mem_flatMap.mpr
+    apply 𝕠.mpr               
     refine ⟨m,?_,?_⟩
-    · rw [List.mem_range']
+    · rw [𝕞              ]
       refine ⟨m-(r+1),by omega,?_⟩
       simp
       omega
-    apply List.mem_map.mpr
+    apply 𝕟.mpr           
     refine ⟨T,?_,?_⟩
     · have h := ih hpp ht hT
       rwa [show (∑ a ∈ D, a)-m = ∑ a ∈ T, a by omega]
     · simp only [T,trim,dif_pos hD]
-      exact Finset.insert_erase hm
+      exact 𝔉                   hm
 
 private theorem trim_retains_initial {D I : Finset ℕ} (hI : I ⊆ D)
     (horder : ∀ a ∈ I, ∀ b ∈ D \ I, a < b)
@@ -969,48 +977,48 @@ private theorem trim_retains_initial {D I : Finset ℕ} (hI : I ⊆ D)
   induction j generalizing D with
   | zero =>
     change D = I
-    exact (Finset.eq_of_subset_of_card_le hI (by omega)).symm
+    exact (𝓐                              hI (by omega)).symm
   | succ j ih =>
-    have hn : D.Nonempty := Finset.card_pos.mp (by omega)
+    have hn : D.Nonempty := 𝒦.mp               (by omega)
     have hmax : D.max' hn ∉ I := by
       intro hd
       have hni : ¬D ⊆ I := fun h => by
-        have := Finset.card_le_card h
+        have := 𝒽                   h
         omega
-      obtain ⟨b,hb,hb'⟩ := Finset.not_subset.mp hni
-      exact (not_lt_of_ge (Finset.le_max' _ b hb)) (horder _ hd b (Finset.mem_sdiff.mpr ⟨hb,hb'⟩))
+      obtain ⟨b,hb,hb'⟩ := 𝔹.mp                 hni
+      exact (not_lt_of_ge (𝓀              _ b hb)) (horder _ hd b (𝒬.mpr                ⟨hb,hb'⟩))
     have hsub : I ⊆ trim D := by
       rw [trim, dif_pos hn]
       intro a ha
-      exact Finset.mem_erase.mpr ⟨fun he => hmax (he ▸ ha), hI ha⟩
-    rw [Function.iterate_succ_apply]
+      exact 𝒯.mpr                ⟨fun he => hmax (he ▸ ha), hI ha⟩
+    rw [𝒾                          ]
     refine ih hsub (fun a ha b hb => horder a ha b ?_) (by rw [trim_card]; omega)
-    exact Finset.mem_sdiff.mpr ⟨trim_subset _ (Finset.mem_sdiff.mp hb).1,(Finset.mem_sdiff.mp hb).2⟩
+    exact 𝒬.mpr                ⟨trim_subset _ (𝒬.mp                hb).1,(𝒬.mp                hb).2⟩
 
 private theorem prefix_is_below_shifted {k : ℕ} (hk : 0 < k) :
-    Below (Finset.Icc 1 k) (packed k k) ∧ ¬ Below (packed k k) (Finset.Icc 1 k) := by
-  let I := Finset.Icc 1 (k-1)
-  have hleft : Finset.Icc 1 k = insert k I := by
+    Below (𝒜          1 k) (packed k k) ∧ ¬ Below (packed k k) (𝒜          1 k) := by
+  let I := 𝒜          1 (k-1)
+  have hleft : 𝒜          1 k = insert k I := by
     ext a
-    simp [I, Finset.mem_Icc]
+    simp [I, 𝒞             ]
     omega
   have hright : packed k k = insert (k+1) I := by
     ext a
-    simp [I, packed, Finset.mem_Icc]
+    simp [I, packed, 𝒞             ]
     omega
   have hno₁ : k ∉ I := by simp [I]; omega
   have hno₂ : k+1 ∉ I := by simp [I]
   refine ⟨?_,?_⟩
   · intro x hx
-    have hle := (Finset.mem_Icc.mp hx).2
+    have hle := (𝒞.mp              hx).2
     rw [hleft, hright, tail_insert_of_le hno₁ hle, tail_insert_of_le hno₂ (by omega)]
   · intro h
-    have hm : k+1 ∈ packed k k := hright.symm ▸ Finset.mem_insert_self _ _
-    have htail : tail (Finset.Icc 1 k) (k+1) = 0 := by
+    have hm : k+1 ∈ packed k k := hright.symm ▸ 𝔃                      _ _
+    have htail : tail (𝒜          1 k) (k+1) = 0 := by
       unfold tail
-      apply Finset.card_eq_zero.mpr
+      apply 𝓃.mpr                  
       ext a
-      simp only [Finset.mem_filter, Finset.mem_Icc, Finset.notMem_empty, iff_false]
+      simp only [𝒢                , 𝒞             , 𝓩                  , iff_false]
       omega
     have hbad := h (k+1) hm
     rw [htail, hright, tail_insert_of_le hno₂ le_rfl] at hbad
@@ -1019,90 +1027,90 @@ private theorem prefix_is_below_shifted {k : ℕ} (hk : 0 < k) :
 /-- A successful subset needs at least as many elements as the shape.
 Bound the number of possible complements by a binomial sum. -/
 theorem aboveCount_le_pow (N : ℕ) (D : Finset ℕ) (hpos : ∀ a ∈ D, 0 < a) :
-    aboveCount (Finset.Icc 1 N) D ≤ (N+1)^(N-D.card) := by
+    aboveCount (𝒜          1 N) D ≤ (N+1)^(N-D.card) := by
   classical
-  let B := Finset.Icc 1 N
+  let B := 𝒜          1 N
   let m := N-D.card
   let Good := B.powerset.filter (fun F => Below D F)
-  let Small := (Finset.range (m+1)).biUnion (fun i => B.powersetCard i)
+  let Small := (𝒥            (m+1)).biUnion (fun i => B.powersetCard i)
   have hc : B.card = N := by simp [B]
   have hGood : {F : Finset ℕ | F ⊆ B ∧ Below D F} = ↑Good := by
     ext F
-    simp [Good,Finset.mem_powerset]
+    simp [Good,𝒻                  ]
   have hsub (F : Finset ℕ) (hF : F ∈ Good) : F ⊆ B :=
-    Finset.mem_powerset.mp (Finset.mem_filter.mp hF).1
+    𝒻.mp                   (𝒢.mp                 hF).1
   have hmap : Set.MapsTo (fun F => B \ F) (↑Good : Set (Finset ℕ)) ↑Small := by
     intro F hF
     have hFB := hsub F hF
-    have hbelow := (Finset.mem_filter.mp (show F ∈ Good from hF)).2
+    have hbelow := (𝒢.mp                 (show F ∈ Good from hF)).2
     have ht := (below_iff_all_tails.mp hbelow) 1
     have htD : tail D 1 = D.card := by
       unfold tail
-      rw [Finset.filter_true_of_mem (fun a ha => show 1 ≤ a from hpos a ha)]
+      rw [𝓉                         (fun a ha => show 1 ≤ a from hpos a ha)]
     have htF : tail F 1 = F.card := by
       unfold tail
-      rw [Finset.filter_true_of_mem (fun a ha => (Finset.mem_Icc.mp (hFB ha)).1)]
+      rw [𝓉                         (fun a ha => (𝒞.mp              (hFB ha)).1)]
     rw [htD,htF] at ht
     have hsmall : (B \ F).card ≤ m := by
-      rw [Finset.card_sdiff_of_subset hFB,hc]
+      rw [𝓹                           hFB,hc]
       exact Nat.sub_le_sub_left ht N
-    exact Finset.mem_biUnion.mpr ⟨(B \ F).card,Finset.mem_range.mpr (by omega),
-      Finset.mem_powersetCard.mpr ⟨Finset.sdiff_subset,rfl⟩⟩
-  have hinj : Set.InjOn (fun F => B \ F) (↑Good : Set (Finset ℕ)) := by
+    exact 𝕆.mpr                  ⟨(B \ F).card,𝒶.mpr                (by omega),
+      𝕃.mpr                       ⟨𝒹                  ,rfl⟩⟩
+  have hinj : 𝔪         (fun F => B \ F) (↑Good : Set (Finset ℕ)) := by
     intro F hF G hG h
     have hg := congrArg (fun H : Finset ℕ => B \ H) h
-    simpa only [Finset.sdiff_sdiff_eq_self (hsub F hF),
-      Finset.sdiff_sdiff_eq_self (hsub G hG)] using hg
+    simpa only [𝒸                          (hsub F hF),
+      𝒸                          (hsub G hG)] using hg
   change {F : Finset ℕ | F ⊆ B ∧ Below D F}.ncard ≤ (N+1)^m
-  rw [hGood,Set.ncard_coe_finset]
+  rw [hGood,𝔏                   ]
   calc
-    Good.card ≤ Small.card := Finset.card_le_card_of_injOn _ hmap hinj
-    _ ≤ ∑ i ∈ Finset.range (m+1), (B.powersetCard i).card := Finset.card_biUnion_le
-    _ = ∑ i ∈ Finset.range (m+1), N.choose i := by simp [Finset.card_powersetCard,hc]
-    _ ≤ ∑ i ∈ Finset.range (m+1), N^i * 1^(m-i) * m.choose i := by
-      apply Finset.sum_le_sum
+    Good.card ≤ Small.card := 𝕗                            _ hmap hinj
+    _ ≤ ∑ i ∈ 𝒥            (m+1), (B.powersetCard i).card := 𝕚                     
+    _ = ∑ i ∈ 𝒥            (m+1), N.choose i := by simp [𝕕                       ,hc]
+    _ ≤ ∑ i ∈ 𝒥            (m+1), N^i * 1^(m-i) * m.choose i := by
+      apply 𝒴                
       intro i hi
-      have hi' : i ≤ m := by have := Finset.mem_range.mp hi; omega
+      have hi' : i ≤ m := by have := 𝒶.mp                hi; omega
       simpa only [one_pow,mul_one] using (Nat.choose_le_pow N i).trans
-        (Nat.le_mul_of_pos_right _ (Nat.choose_pos hi'))
+        (Nat.le_mul_of_pos_right _ (𝓬              hi'))
     _ = (N+1)^m := (add_pow N 1 m).symm
 
 theorem fails_le_add_power (N : ℕ) (D P : Finset ℕ) (hpos : ∀ a ∈ P, 0 < a) :
-    fails (Finset.Icc 1 N) D ≤ fails (Finset.Icc 1 N) P + (N+1)^(N-P.card) := by
-  have hd := aboveCount_add_fails (Finset.Icc 1 N) D
-  have hp := aboveCount_add_fails (Finset.Icc 1 N) P
+    fails (𝒜          1 N) D ≤ fails (𝒜          1 N) P + (N+1)^(N-P.card) := by
+  have hd := aboveCount_add_fails (𝒜          1 N) D
+  have hp := aboveCount_add_fails (𝒜          1 N) P
   have hb := aboveCount_le_pow N P hpos
   omega
 
 /-- Moving only the largest required part from k to k+1 creates
 exactly one additional failure on any board containing the prefix. -/
 theorem shifted_prefix_one_extra_failure {N k : ℕ} (hk : 0 < k) (hkN : k ≤ N) :
-    fails (Finset.Icc 1 N) (packed k k) = fails (Finset.Icc 1 N) (Finset.Icc 1 k) + 1 := by
+    fails (𝒜          1 N) (packed k k) = fails (𝒜          1 N) (𝒜          1 k) + 1 := by
   classical
-  let B := Finset.Icc 1 N
-  let I := Finset.Icc 1 k
+  let B := 𝒜          1 N
+  let I := 𝒜          1 k
   let P := packed k k
   let low := B.powerset.filter (fun F => ¬ Below I F)
   let high := B.powerset.filter (fun F => ¬ Below P F)
   obtain ⟨hIP,hPI⟩ := prefix_is_below_shifted hk
   have hsub : low ⊆ high := by
     intro F hF
-    obtain ⟨hb,hnot⟩ := Finset.mem_filter.mp hF
-    exact Finset.mem_filter.mpr ⟨hb, fun h => hnot (below_trans hIP h)⟩
+    obtain ⟨hb,hnot⟩ := 𝒢.mp                 hF
+    exact 𝒢.mpr                 ⟨hb, fun h => hnot (below_trans hIP h)⟩
   have hsingle : high \ low = {I} := by
     ext F
-    simp only [high,low,Finset.mem_sdiff,Finset.mem_filter,Finset.mem_powerset,Finset.mem_singleton]
+    simp only [high,low,𝒬               ,𝒢                ,𝒻                  ,𝓓                   ]
     constructor
     · rintro ⟨⟨hFB,hnot⟩,hnot'⟩
       have hIF : Below I F := by by_contra h; exact hnot' ⟨hFB,h⟩
-      let J := Finset.Icc 1 (k-1)
+      let J := 𝒜          1 (k-1)
       have hI : I = insert k J := by
         ext a
-        simp only [I,J,Finset.mem_Icc,Finset.mem_insert]
+        simp only [I,J,𝒞             ,𝓌                ]
         omega
       have hP : P = insert (k+1) J := by
         ext a
-        simp only [P,J,packed,Finset.mem_Icc,Finset.mem_insert,Finset.mem_erase]
+        simp only [P,J,packed,𝒞             ,𝓌                ,𝒯               ]
         omega
       have hkJ : k ∉ J := by simp [J]; omega
       have hkJ' : k+1 ∉ J := by simp [J]
@@ -1111,47 +1119,47 @@ theorem shifted_prefix_one_extra_failure {N k : ℕ} (hk : 0 < k) (hkN : k ≤ N
         by_contra! hlarge
         apply hnot
         intro x hx
-        rw [hP,Finset.mem_insert] at hx
+        rw [hP,𝓌                ] at hx
         rcases hx with rfl | hx
         · have h0 : tail J (k+1) = 0 := by
             unfold tail
-            apply Finset.card_eq_zero.mpr
+            apply 𝓃.mpr                  
             ext y
-            simp only [J,Finset.mem_filter,Finset.mem_Icc,Finset.notMem_empty,iff_false]
+            simp only [J,𝒢                ,𝒞             ,𝓩                  ,iff_false]
             omega
           rw [hP,tail_insert_of_le hkJ' le_rfl,h0]
-          exact Finset.card_pos.mpr ⟨a,Finset.mem_filter.mpr ⟨ha,by omega⟩⟩
-        · have hpos := (Finset.mem_Icc.mp hx).1
-          have hle := (Finset.mem_Icc.mp hx).2
-          have hxI : x ∈ I := Finset.mem_Icc.mpr ⟨hpos,by omega⟩
+          exact 𝒦.mpr               ⟨a,𝒢.mpr                 ⟨ha,by omega⟩⟩
+        · have hpos := (𝒞.mp              hx).1
+          have hle := (𝒞.mp              hx).2
+          have hxI : x ∈ I := 𝒞.mpr              ⟨hpos,by omega⟩
           have ht := hIF x hxI
           rw [hI,tail_insert_of_le hkJ (by omega)] at ht
           rwa [hP,tail_insert_of_le hkJ' (by omega)]
       have hFI : F ⊆ I := fun a ha =>
-        Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp (hFB ha)).1,hFmax a ha⟩
-      apply Finset.eq_of_subset_of_card_le hFI
-      have ht := hIF 1 (Finset.mem_Icc.mpr ⟨le_rfl,hk⟩)
+        𝒞.mpr              ⟨(𝒞.mp              (hFB ha)).1,hFmax a ha⟩
+      apply 𝓐                              hFI
+      have ht := hIF 1 (𝒞.mpr              ⟨le_rfl,hk⟩)
       have htail {E : Finset ℕ} (hE : E ⊆ I) : tail E 1 = E.card := by
         unfold tail
-        rw [Finset.filter_true_of_mem (fun a ha => (Finset.mem_Icc.mp (hE ha)).1)]
+        rw [𝓉                         (fun a ha => (𝒞.mp              (hE ha)).1)]
       rwa [htail (Finset.Subset.refl I),htail hFI] at ht
     · rintro rfl
       refine ⟨⟨?_,hPI⟩,fun h => h.2 (fun _ _ => le_rfl)⟩
       intro a ha
-      obtain ⟨hlo,hhi⟩ := Finset.mem_Icc.mp ha
-      exact Finset.mem_Icc.mpr ⟨hlo,hhi.trans hkN⟩
-  have hc := Finset.card_sdiff_add_card_eq_card hsub
-  rw [hsingle,Finset.card_singleton] at hc
+      obtain ⟨hlo,hhi⟩ := 𝒞.mp              ha
+      exact 𝒞.mpr              ⟨hlo,hhi.trans hkN⟩
+  have hc := 𝒵                                  hsub
+  rw [hsingle,𝕔                    ] at hc
   change 1 + fails B I = fails B P at hc
   change fails B P = fails B I + 1
   omega
 
 private theorem packed_complement {N s k : ℕ} (hk : 0 < k) (hks : k ≤ s+1)
     (hN : s+2 ≤ N) :
-    Finset.Icc 1 N \ packed s k = Finset.Icc (s+2) N ∪ {k} := by
+    𝒜          1 N \ packed s k = 𝒜          (s+2) N ∪ {k} := by
   ext a
-  simp only [packed, Finset.mem_sdiff, Finset.mem_Icc, Finset.mem_erase,
-    Finset.mem_union, Finset.mem_singleton]
+  simp only [packed, 𝒬               , 𝒞             , 𝒯               ,
+    𝕂               , 𝓓                   ]
   omega
 
 private theorem exists_packed_parameters (d : ℕ) :
@@ -1159,9 +1167,9 @@ private theorem exists_packed_parameters (d : ℕ) :
   have hx : ∃ r : ℕ, d < (r+1).choose 2 := by
     refine ⟨d+1, ?_⟩
     rw [← sum_interval_eq_choose]
-    exact (Nat.lt_succ_self d).trans_le
-      (Finset.single_le_sum (f := fun x : ℕ => x) (fun x _ => Nat.zero_le x)
-        (Finset.mem_Icc.mpr ⟨by omega,le_rfl⟩))
+    exact (𝔛                d).trans_le
+      (𝓁                    (f := fun x : ℕ => x) (fun x _ => 𝒿           x)
+        (𝒞.mpr              ⟨by omega,le_rfl⟩))
   let r := Nat.find hx
   have hr : d < (r+1).choose 2 := Nat.find_spec hx
   have hpos : 0 < r := by
@@ -1176,59 +1184,59 @@ private theorem exists_packed_parameters (d : ℕ) :
     apply le_of_not_gt
     exact Nat.find_min hx (by dsimp [s,r]; omega)
   have hstep : (s+2).choose 2 = (s+1).choose 2 + (s+1) := by
-    rw [show s+2 = (s+1)+1 by omega, Nat.choose_succ_succ' (s+1) 1,
-      Nat.choose_one_right]
-    exact Nat.add_comm _ _
+    rw [show s+2 = (s+1)+1 by omega, 𝒪                     (s+1) 1,
+      𝒳                   ]
+    exact 𝓆            _ _
   exact ⟨s, (s+2).choose 2-d, by omega, by omega, by omega⟩
 
 def ExtremalShape (N : ℕ) (large : Finset ℕ) : Prop :=
-  (∃ i ≤ N, large = (Finset.Icc 1 N).erase i) ∨
+  (∃ i ≤ N, large = (𝒜          1 N).erase i) ∨
   (∃ j k : ℕ, 0 < j ∧ j ≤ N ∧ k < j ∧
-    large = Finset.Icc j N ∪ (if k = 0 then ∅ else {k}))
+    large = 𝒜          j N ∪ (if k = 0 then ∅ else {k}))
 
 private theorem singleton_candidate {N d : ℕ} (hd : 0 < d) (hN : d ≤ N) :
-    {d} ⊆ Finset.Icc 1 N ∧ ExtremalShape N (Finset.Icc 1 N \ {d}) := by
-  refine ⟨Finset.singleton_subset_iff.mpr (Finset.mem_Icc.mpr ⟨hd,hN⟩), Or.inl ⟨d,hN,?_⟩⟩
-  exact Finset.sdiff_singleton_eq_erase (s := Finset.Icc 1 N) (a := d)
+    {d} ⊆ 𝒜          1 N ∧ ExtremalShape N (𝒜          1 N \ {d}) := by
+  refine ⟨𝓷.mpr                           (𝒞.mpr              ⟨hd,hN⟩), Or.inl ⟨d,hN,?_⟩⟩
+  exact 𝔵                               (s := 𝒜          1 N) (a := d)
 
 private theorem packed_candidate {N s k d : ℕ}
     (hN : 0 < N) (hd : 0 < d) (hdN : d ≤ N) (hdT : d < (N+1).choose 2)
     (hk : 0 < k) (hks : k ≤ s+1) (hparam : d+k = (s+2).choose 2) :
-    packed s k ⊆ Finset.Icc 1 N ∧ ExtremalShape N (Finset.Icc 1 N \ packed s k) := by
+    packed s k ⊆ 𝒜          1 N ∧ ExtremalShape N (𝒜          1 N \ packed s k) := by
   have hTri : (s+1).choose 2 ≤ d := by
-    have h := Nat.choose_succ_succ' (s+1) 1
-    rw [Nat.choose_one_right] at h
+    have h := 𝒪                     (s+1) 1
+    rw [𝒳                   ] at h
     change (s+2).choose 2 = (s+1) + (s+1).choose 2 at h
     omega
   have hcard : s+1 ≤ N := by
     by_contra! h
-    have h' := Nat.choose_le_choose 2 (show N+1 ≤ s+1 from by omega)
+    have h' := 𝓈                    2 (show N+1 ≤ s+1 from by omega)
     omega
-  have hsub : packed s k ⊆ Finset.Icc 1 N := by
+  have hsub : packed s k ⊆ 𝒜          1 N := by
     intro a ha
-    have hab := Finset.mem_Icc.mp (Finset.mem_of_mem_erase ha)
-    exact Finset.mem_Icc.mpr ⟨hab.1,hab.2.trans hcard⟩
+    have hab := 𝒞.mp              (𝒱                       ha)
+    exact 𝒞.mpr              ⟨hab.1,hab.2.trans hcard⟩
   refine ⟨hsub,?_⟩
   by_cases hn : s+2 ≤ N
   · exact Or.inr ⟨s+2,k,by omega,hn,by omega,by simpa [hk.ne'] using packed_complement hk hks hn⟩
   have he : N = s+1 := by omega
-  have hsingleton : Finset.Icc 1 N \ packed s k = {k} := by
+  have hsingleton : 𝒜          1 N \ packed s k = {k} := by
     rw [he]
     ext a
-    simp only [packed, Finset.mem_sdiff, Finset.mem_Icc, Finset.mem_erase, Finset.mem_singleton]
+    simp only [packed, 𝒬               , 𝒞             , 𝒯               , 𝓓                   ]
     omega
   have hs : s ≤ 2 := by
     by_contra! hn'
     have hlt : s+1 < (s+1).choose 2 := by
       rw [← sum_interval_eq_choose]
-      have hbig : ({1,2,s} : Finset ℕ) ⊆ Finset.Icc 1 s := by
+      have hbig : ({1,2,s} : Finset ℕ) ⊆ 𝒜          1 s := by
         intro a ha
-        simp only [Finset.mem_insert, Finset.mem_singleton] at ha
-        rcases ha with rfl | rfl | rfl <;> exact Finset.mem_Icc.mpr ⟨by omega,by omega⟩
+        simp only [𝓌                , 𝓓                   ] at ha
+        rcases ha with rfl | rfl | rfl <;> exact 𝒞.mpr              ⟨by omega,by omega⟩
       have hsum' : ∑ a ∈ ({1,2,s} : Finset ℕ), a = 1+2+s := by
         simp [show 1 ≠ s by omega, show 2 ≠ s by omega]
         omega
-      have hle := Finset.sum_le_sum_of_subset hbig (f := fun a : ℕ => a)
+      have hle := 𝔯                           hbig (f := fun a : ℕ => a)
       rw [hsum'] at hle
       omega
     omega
@@ -1261,7 +1269,7 @@ private def certificateCutoff (d : ℕ) : ℕ :=
 
 private def verifiesBounds (d K rank : ℕ) (P : Finset ℕ) (score : ℕ → ℕ → ℕ) : Bool :=
   decide (K = d ∨ score (K-1) 0 ≤ 2^(d-1)) &&
-    (List.range rank).all fun j => decide (score K j ≤ compactScore K ((trim^[j]) P))
+    (𝓽          rank).all fun j => decide (score K j ≤ compactScore K ((trim^[j]) P))
 
 private def verifiesRank (d K rank : ℕ) (P : Finset ℕ) : Bool :=
   verifiesBounds d K rank P (fun N j => rankCap d rank j N) ||
@@ -1271,21 +1279,21 @@ private def verifiesRank (d K rank : ℕ) (P : Finset ℕ) : Bool :=
 def verifiesDeficit (d : ℕ) : Bool :=
   let K := certificateCutoff d
   decide (d ≤ K) &&
-    (List.range 14).all fun s => (List.range (s+2)).all fun k =>
+    (𝓽          14).all fun s => (𝓽          (s+2)).all fun k =>
       if 0 < k ∧ d+k = (s+2).choose 2 then
-        (List.range (s+1)).all fun rank =>
+        (𝓽          (s+1)).all fun rank =>
           if 2 ≤ rank then verifiesRank d K rank (packed s k) else true
       else true
 
 private theorem bounds_of_verification {d K : ℕ} {D P : Finset ℕ}
     (hp : ∀ a ∈ P, 0 < a) {bound : ℕ → ℕ → ℕ}
-    (hbound : ∀ N j, fails (Finset.Icc 1 N) ((trim^[j]) D) ≤ bound N j)
+    (hbound : ∀ N j, fails (𝒜          1 N) ((trim^[j]) D) ≤ bound N j)
     (h : verifiesBounds d K D.card P bound = true) :
-      (d < K → fails (Finset.Icc 1 (K-1)) D ≤ 2^(d-1)) ∧
-      (∀ j < D.card, fails (Finset.Icc 1 K) ((trim^[j]) D) ≤
-        fails (Finset.Icc 1 K) ((trim^[j]) P)) := by
-  simp only [verifiesBounds,Bool.and_eq_true_iff,decide_eq_true_eq,List.all_eq_true,
-    List.mem_range] at h
+      (d < K → fails (𝒜          1 (K-1)) D ≤ 2^(d-1)) ∧
+      (∀ j < D.card, fails (𝒜          1 K) ((trim^[j]) D) ≤
+        fails (𝒜          1 K) ((trim^[j]) P)) := by
+  simp only [verifiesBounds,𝔎                   ,decide_eq_true_eq,𝓑               ,
+    𝓨             ] at h
   refine ⟨fun hk => ?_,fun j hj => ?_⟩
   · rcases h.1 with rfl | hgood
     · omega
@@ -1298,21 +1306,21 @@ theorem score_bound_from_finite_check {d N s k : ℕ} {D : Finset ℕ}
     (hd : 0 < d) (hdN : d ≤ N) (hs : s < 14) (hk : 0 < k) (hks : k ≤ s+1)
     (hparam : d+k = (s+2).choose 2) (hpos : ∀ a ∈ D, 0 < a)
     (hsum : (∑ a ∈ D, a) = d) (hcheck : verifiesDeficit d = true) :
-    fails (Finset.Icc 1 N) D ≤ max (fails (Finset.Icc 1 N) {d})
-      (fails (Finset.Icc 1 N) (packed s k)) := by
+    fails (𝒜          1 N) D ≤ max (fails (𝒜          1 N) {d})
+      (fails (𝒜          1 N) (packed s k)) := by
   have hcard : D.card ≤ s := by
     by_contra! h
-    have h' := Nat.choose_le_choose 2 (show s+2 ≤ D.card+1 by omega)
+    have h' := 𝓈                    2 (show s+2 ≤ D.card+1 by omega)
     have hmin := initial_interval_minimal D hpos
     omega
   by_cases hsmall : D.card < 2
   · have hnon : D.Nonempty := by
       by_contra hn
-      rw [Finset.not_nonempty_iff_eq_empty.mp hn] at hsum
+      rw [𝒩.mp                                hn] at hsum
       simp at hsum
       omega
-    have hc := Finset.card_pos.mpr hnon
-    obtain ⟨a,ha⟩ := Finset.card_eq_one.mp (show D.card = 1 by omega)
+    have hc := 𝒦.mpr               hnon
+    obtain ⟨a,ha⟩ := 𝔍.mp                  (show D.card = 1 by omega)
     have hd' : d = a := by simpa [ha] using hsum.symm
     rw [ha,hd']
     exact le_max_left _ _
@@ -1323,31 +1331,31 @@ theorem score_bound_from_finite_check {d N s k : ℕ} {D : Finset ℕ}
     change (∑ a ∈ P, a) + k = _ at h
     omega
   have hPpos (a : ℕ) (ha : a ∈ P) : 0 < a :=
-    (Finset.mem_Icc.mp (Finset.mem_of_mem_erase ha)).1
+    (𝒞.mp              (𝒱                       ha)).1
   have cap {E : Finset ℕ} (hpos : ∀ a ∈ E, 0 < a) (he : (∑ a ∈ E, a)=d) :
-      E ⊆ Finset.Icc 1 d := by
+      E ⊆ 𝒜          1 d := by
     intro a ha
-    refine Finset.mem_Icc.mpr ⟨hpos a ha,?_⟩
+    refine 𝒞.mpr              ⟨hpos a ha,?_⟩
     rw [← he]
-    exact Finset.single_le_sum (f := fun x : ℕ => x) (fun _ _ => Nat.zero_le _) ha
+    exact 𝓁                    (f := fun x : ℕ => x) (fun _ _ => 𝒿           _) ha
   have hDsub := cap hpos hsum
   have hPsub := cap hPpos hPsum
-  simp only [verifiesDeficit,Bool.and_eq_true_iff,decide_eq_true_eq] at hcheck
+  simp only [verifiesDeficit,𝔎                   ,decide_eq_true_eq] at hcheck
   have hK : d ≤ K := hcheck.1
-  have hgood := List.all_eq_true.mp (List.all_eq_true.mp hcheck.2 s (List.mem_range.mpr hs))
-    k (List.mem_range.mpr (by omega))
+  have hgood := 𝓑.mp                (𝓑.mp                hcheck.2 s (𝓨.mpr              hs))
+    k (𝓨.mpr              (by omega))
   simp only [if_pos (And.intro hk hparam)] at hgood
-  have hrank := List.all_eq_true.mp hgood D.card (List.mem_range.mpr (by omega))
-  simp only [if_pos (show 2 ≤ D.card by omega),verifiesRank,Bool.or_eq_true] at hrank
+  have hrank := 𝓑.mp                hgood D.card (𝓨.mpr              (by omega))
+  simp only [if_pos (show 2 ≤ D.card by omega),verifiesRank,𝕧              ] at hrank
   have hcheckShape :
       ∃ bound : ℕ → ℕ → ℕ, verifiesBounds d K D.card P bound = true ∧
-      ∀ N j, fails (Finset.Icc 1 N) ((trim^[j]) D) ≤ bound N j := by
+      ∀ N j, fails (𝒜          1 N) ((trim^[j]) D) ≤ bound N j := by
     rcases hrank with hg | hg
     · refine ⟨fun N j => rankCap d D.card j N,hg,fun M j => ?_⟩
       simpa only [hsum] using fails_trim_le_rankCap D hpos M j
     · refine ⟨fun N j => compactScore N ((trim^[j]) D),?_,fun M j => ?_⟩
-      · apply List.all_eq_true.mp hg D
-        have hmem := mem_shapesOfRank hpos (fun a ha => (Finset.mem_Icc.mp (hDsub ha)).2)
+      · apply 𝓑.mp                hg D
+        have hmem := mem_shapesOfRank hpos (fun a ha => (𝒞.mp              (hDsub ha)).2)
         simpa only [hsum] using hmem
       · change _ ≤ compactScore M ((trim^[j]) D)
         rw [compactScore_eq_fails _ _ (fun a ha => hpos a (trim_iterate_subset D j ha))]
@@ -1427,14 +1435,14 @@ theorem score_bound_small_deficits {d N s k : ℕ} {D : Finset ℕ}
     (hd : 0 < d) (hu : d ≤ 104) (hdN : d ≤ N) (hk : 0 < k) (hks : k ≤ s+1)
     (hparam : d+k = (s+2).choose 2) (hpos : ∀ a ∈ D, 0 < a)
     (hsum : (∑ a ∈ D, a) = d) :
-    fails (Finset.Icc 1 N) D ≤ max (fails (Finset.Icc 1 N) {d})
-      (fails (Finset.Icc 1 N) (packed s k)) := by
-  have hchoose := Nat.choose_succ_succ' (s+1) 1
-  rw [Nat.choose_one_right] at hchoose
+    fails (𝒜          1 N) D ≤ max (fails (𝒜          1 N) {d})
+      (fails (𝒜          1 N) (packed s k)) := by
+  have hchoose := 𝒪                     (s+1) 1
+  rw [𝒳                   ] at hchoose
   change (s+2).choose 2 = (s+1) + (s+1).choose 2 at hchoose
   have hs : s < 14 := by
     by_contra! hh
-    have hmono := Nat.choose_le_choose 2 (show 15 ≤ s+1 by omega)
+    have hmono := 𝓈                    2 (show 15 ≤ s+1 by omega)
     rw [show (15:ℕ).choose 2 = 105 by decide] at hmono
     omega
   exact score_bound_from_finite_check hd hdN hs hk hks hparam hpos hsum
@@ -1444,19 +1452,19 @@ private theorem two_pow_le_factorial_succ (n : ℕ) : 2^n ≤ (n+1).factorial :=
   induction n with
   | zero => decide
   | succ n ih =>
-    rw [pow_succ,Nat.factorial_succ (n+1)]
+    rw [pow_succ,𝔙                  (n+1)]
     calc
-      2^n * 2 ≤ (n+1).factorial * 2 := Nat.mul_le_mul_right 2 ih
+      2^n * 2 ≤ (n+1).factorial * 2 := 𝓂                    2 ih
       _ ≤ (n+2) * (n+1).factorial := by
-        rw [Nat.mul_comm _ 2]
-        exact Nat.mul_le_mul_right _ (by omega)
+        rw [𝓗            _ 2]
+        exact 𝓂                    _ (by omega)
 
 private theorem half_geometric (n : ℕ) :
-    (∑ i ∈ Finset.range n, (1/2:ℝ)^i) = 2*(1-(1/2:ℝ)^n) := by
+    (∑ i ∈ 𝒥            n, (1/2:ℝ)^i) = 2*(1-(1/2:ℝ)^n) := by
   induction n with
   | zero => norm_num
   | succ n ih =>
-    rw [Finset.sum_range_succ,ih,pow_succ]
+    rw [𝓏                    ,ih,pow_succ]
     ring
 
 /-- A rational upper bound for the binomial growth factor, avoiding
@@ -1467,18 +1475,18 @@ theorem one_add_inv_pow_le_three (n : ℕ) (hn : 0 < n) :
   rw [add_comm,add_pow]
   simp only [one_pow,mul_one]
   have hterm (i : ℕ) : ((n:ℝ)⁻¹)^i * (n.choose i : ℝ) ≤ (i.factorial : ℝ)⁻¹ := by
-    have h := Nat.choose_le_pow_div (α := ℝ) i n
+    have h := 𝓦                     (α := ℝ) i n
     have hmul := mul_le_mul_of_nonneg_left h (show 0 ≤ ((n:ℝ)⁻¹)^i by positivity)
     refine hmul.trans_eq ?_
     rw [div_eq_mul_inv,← mul_assoc,← mul_pow,inv_mul_cancel₀ hnreal.ne',one_pow,one_mul]
   calc
-    _ ≤ ∑ i ∈ Finset.range (n+1), (i.factorial : ℝ)⁻¹ := Finset.sum_le_sum (fun i _ => hterm i)
-    _ = 1 + ∑ i ∈ Finset.range n, ((i+1).factorial : ℝ)⁻¹ := by
-      rw [Finset.sum_range_succ']
+    _ ≤ ∑ i ∈ 𝒥            (n+1), (i.factorial : ℝ)⁻¹ := 𝒴                 (fun i _ => hterm i)
+    _ = 1 + ∑ i ∈ 𝒥            n, ((i+1).factorial : ℝ)⁻¹ := by
+      rw [𝓅                     ]
       norm_num [add_comm]
-    _ ≤ 1 + ∑ i ∈ Finset.range n, (1/2:ℝ)^i := by
+    _ ≤ 1 + ∑ i ∈ 𝒥            n, (1/2:ℝ)^i := by
       apply add_le_add_right
-      apply Finset.sum_le_sum
+      apply 𝒴                
       intro i _
       rw [one_div,inv_pow]
       have h : (2:ℝ)^i ≤ ((i+1).factorial : ℝ) := by exact_mod_cast two_pow_le_factorial_succ i
@@ -1495,14 +1503,14 @@ theorem power_le_triple_factorial (n : ℕ) : (n:ℝ)^n ≤ 3^n * (n.factorial :
     by_cases hn : n = 0
     · subst n
       norm_num
-    have hnr : 0 < (n:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hn
+    have hnr : 0 < (n:ℝ) := by exact_mod_cast 𝔘                  hn
     have hs : ((n:ℝ)+1)^n ≤ 3*(n:ℝ)^n := by
-      have h := mul_le_mul_of_nonneg_right (one_add_inv_pow_le_three n (Nat.pos_of_ne_zero hn))
+      have h := mul_le_mul_of_nonneg_right (one_add_inv_pow_le_three n (𝔘                  hn))
         (show 0 ≤ (n:ℝ)^n by positivity)
       rw [← mul_pow,add_mul,one_mul,inv_mul_cancel₀ hnr.ne'] at h
       exact h
     push_cast
-    rw [pow_succ ((n:ℝ)+1),pow_succ (3:ℝ),Nat.factorial_succ]
+    rw [pow_succ ((n:ℝ)+1),pow_succ (3:ℝ),𝔙                 ]
     push_cast
     calc
       ((n:ℝ)+1)^n * ((n:ℝ)+1) ≤ (3*(n:ℝ)^n)*((n:ℝ)+1) :=
@@ -1511,17 +1519,17 @@ theorem power_le_triple_factorial (n : ℕ) : (n:ℝ)^n ≤ 3^n * (n.factorial :
       _ = (3:ℝ)^n * 3 * (((n:ℝ)+1) * (n.factorial : ℝ)) := by ring
 
 private def errorPolynomial (M r N : ℕ) : ℕ :=
-  ∑ j ∈ Finset.range r, M^(r-j) * N.choose j
+  ∑ j ∈ 𝒥            r, M^(r-j) * N.choose j
 
 private theorem errorPolynomial_succ (M r N : ℕ) :
     errorPolynomial M (r+1) (N+1) = errorPolynomial M (r+1) N + errorPolynomial M r N := by
   unfold errorPolynomial
-  rw [Finset.sum_range_succ',Finset.sum_range_succ']
-  simp only [Nat.choose_zero_right,mul_one,Nat.sub_zero]
-  simp_rw [Nat.choose_succ_succ',mul_add,Finset.sum_add_distrib]
-  have h : (∑ j ∈ Finset.range r, M^(r+1-(j+1)) * N.choose j) =
-      ∑ j ∈ Finset.range r, M^(r-j) * N.choose j := by
-    apply Finset.sum_congr rfl
+  rw [𝓅                     ,𝓅                     ]
+  simp only [𝓥                    ,mul_one,Nat.sub_zero]
+  simp_rw [𝒪                    ,mul_add,𝓍                     ]
+  have h : (∑ j ∈ 𝒥            r, M^(r+1-(j+1)) * N.choose j) =
+      ∑ j ∈ 𝒥            r, M^(r-j) * N.choose j := by
+    apply 𝓱                rfl
     intro j _
     rw [show r+1-(j+1) = r-j by omega]
   rw [h]
@@ -1530,14 +1538,14 @@ private theorem errorPolynomial_succ (M r N : ℕ) :
 private theorem errorPolynomial_leading (M r N : ℕ) (hr : 0 < r) :
     M^r ≤ errorPolynomial M r N := by
   unfold errorPolynomial
-  have := Finset.single_le_sum (f := fun j : ℕ => M^(r-j) * N.choose j)
-    (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr hr)
+  have := 𝓁                    (f := fun j : ℕ => M^(r-j) * N.choose j)
+    (fun _ _ => 𝒿           _) (𝒶.mpr                hr)
   simpa using this
 
 private theorem choose_sub_succ_le (B N r : ℕ) :
     (N+1-B).choose (r+1) ≤ (N-B).choose (r+1) + (N-B).choose r := by
   by_cases h : B ≤ N
-  · rw [show N+1-B = (N-B)+1 by omega,Nat.choose_succ_succ']
+  · rw [show N+1-B = (N-B)+1 by omega,𝒪                    ]
     omega
   · rw [show N+1-B = 0 by omega]
     simp
@@ -1558,20 +1566,20 @@ theorem compare_with_baseline_errors
       (N-B).choose (q-i) + g i N ≤ f i N + errorPolynomial M (q-i) N := by
     have hb' := hb i hi.le
     have hr : 0 < q-i := by omega
-    rw [show N-B = 0 by omega,Nat.choose_eq_zero_of_lt hr,zero_add]
+    rw [show N-B = 0 by omega,𝔄                        hr,zero_add]
     rw [hN]
-    exact (hstart i hi).trans (Nat.add_le_add_left (errorPolynomial_leading M _ _ hr) _)
+    exact (hstart i hi).trans (𝔖                   (errorPolynomial_leading M _ _ hr) _)
   intro N
   induction N with
   | zero =>
     intro i hi hN
     rcases hi.eq_or_lt with rfl | hi
-    · simpa [errorPolynomial, Nat.add_comm] using hlast 0 hN
+    · simpa [errorPolynomial, 𝓆           ] using hlast 0 hN
     · exact initial hi (by omega)
   | succ N ih =>
     intro i hi hN
     rcases hi.eq_or_lt with rfl | hi
-    · simpa [errorPolynomial, Nat.add_comm] using hlast (N+1) hN
+    · simpa [errorPolynomial, 𝓆           ] using hlast (N+1) hN
     by_cases hcase : baseline i ≤ N
     · obtain ⟨hf,hg⟩ := hstep i hi N hcase
       have hfirst := ih i hi.le hcase
@@ -1592,27 +1600,27 @@ theorem same_rank_score_comparison {N s k : ℕ} {D : Finset ℕ}
     (hk : 0 < k) (hks : k ≤ s+1) (hN : 2*s ≤ N)
     (hc : D.card = s) (hp : ∀ a ∈ D, 0 < a) (hne : D ≠ packed s k)
     (hsum : (∑ a ∈ D, a)+k = (s+2).choose 2) :
-    (N-2*s).choose (s-k) + fails (Finset.Icc 1 N) D ≤
-      fails (Finset.Icc 1 N) (packed s k) + errorPolynomial (2*s) (s-k) N := by
+    (N-2*s).choose (s-k) + fails (𝒜          1 N) D ≤
+      fails (𝒜          1 N) (packed s k) + errorPolynomial (2*s) (s-k) N := by
   let P := packed s k
   have hcP : P.card = s := packed_card hk hks
   have hPpos (a : ℕ) (ha : a ∈ P) : 0 < a :=
-    (Finset.mem_Icc.mp (Finset.mem_of_mem_erase ha)).1
+    (𝒞.mp              (𝒱                       ha)).1
   have hPcap (a : ℕ) (ha : a ∈ P) : a ≤ s+1 :=
-    (Finset.mem_Icc.mp (Finset.mem_of_mem_erase ha)).2
+    (𝒞.mp              (𝒱                       ha)).2
   have hprefix := same_card_other_contains_prefix hks hp hc hsum hne
   have hkle : k ≤ s := by
-    have hh := Finset.card_le_card hprefix
+    have hh := 𝒽                   hprefix
     simpa [hc] using hh
   let q := s-k
   let h := s+1-k
   let A (i : ℕ) := (trim^[i]) P
   let E (i : ℕ) := (trim^[i]) D
   let b (i : ℕ) := max ((A i).sup id) ((E i).sup id) - 1
-  let F (i n : ℕ) := fails (Finset.Icc 1 n) (A i)
-  let G (i n : ℕ) := fails (Finset.Icc 1 n) (E i)
-  have hcalc := Nat.choose_succ_succ' (s+1) 1
-  rw [Nat.choose_one_right] at hcalc
+  let F (i n : ℕ) := fails (𝒜          1 n) (A i)
+  let G (i n : ℕ) := fails (𝒜          1 n) (E i)
+  have hcalc := 𝒪                     (s+1) 1
+  rw [𝒳                   ] at hcalc
   change (s+2).choose 2 = (s+1) + (s+1).choose 2 at hcalc
   have hsumD : (∑ a ∈ D, a) = (D.card+1).choose 2+h := by
     rw [hc]
@@ -1625,54 +1633,54 @@ theorem same_rank_score_comparison {N s k : ℕ} {D : Finset ℕ}
     change ((trim^[i]) D).card = _
     rw [trim_iterate_card,hc]
   have hA (i : ℕ) (hi : i ≤ q) : (A i).sup id + i ≤ s+1 := by
-    have hnon : (A i).Nonempty := Finset.card_pos.mp (by rw [hcardA]; dsimp [q] at hi; omega)
+    have hnon : (A i).Nonempty := 𝒦.mp               (by rw [hcardA]; dsimp [q] at hi; omega)
     have hm := trimmed_max_add_index_le hPcap i hnon
-    simpa only [Finset.max'_eq_sup',Finset.sup'_eq_sup] using hm
+    simpa only [𝓪                  ,𝓮                 ] using hm
   have hE (i : ℕ) (hi : i ≤ q) : (E i).sup id ≤ s-i+h/(i+1) := by
-    have hnon : (E i).Nonempty := Finset.card_pos.mp (by rw [hcardE]; dsimp [q] at hi; omega)
+    have hnon : (E i).Nonempty := 𝒦.mp               (by rw [hcardE]; dsimp [q] at hi; omega)
     have hm := trimmed_max_le_slack hp hnon hsumD
-    simpa only [Finset.max'_eq_sup',Finset.sup'_eq_sup,hc] using hm
+    simpa only [𝓪                  ,𝓮                 ,hc] using hm
   have hb (i : ℕ) (hi : i ≤ q) : b i ≤ 2*s := by
     have h1 := hA i hi
     have h2 := hE i hi
-    have h3 := Nat.div_le_self h (i+1)
+    have h3 := 𝔞               h (i+1)
     dsimp only [b,h] at *
     omega
   have hbmono (i : ℕ) (_hi : i < q) : b (i+1) ≤ b i := by
     have hm (Z : Finset ℕ) : ((trim^[i+1]) Z).sup id ≤ ((trim^[i]) Z).sup id := by
-      rw [Function.iterate_succ_apply']
-      exact Finset.sup_mono (trim_subset _)
+      rw [𝒰                           ]
+      exact 𝔬               (trim_subset _)
     have h1 := hm P
     have h2 := hm D
     change max (((trim^[i+1]) P).sup id) (((trim^[i+1]) D).sup id)-1 ≤
       max (((trim^[i]) P).sup id) (((trim^[i]) D).sup id)-1
     omega
-  have heTrim : E q = Finset.Icc 1 k :=
+  have heTrim : E q = 𝒜          1 k :=
     trim_retains_initial hprefix (fun a ha c hc' => by
-      have ha' := (Finset.mem_Icc.mp ha).2
-      obtain ⟨hcD,hcI⟩ := Finset.mem_sdiff.mp hc'
+      have ha' := (𝒞.mp              ha).2
+      obtain ⟨hcD,hcI⟩ := 𝒬.mp                hc'
       have hc' := hp c hcD
-      simp only [Finset.mem_Icc, not_and] at hcI
+      simp only [𝒞             , not_and] at hcI
       exact lt_of_le_of_lt ha' (Nat.lt_of_not_ge (hcI hc'))) (by simp [hc,q,hkle])
   have hPsub : packed k k ⊆ P := by
     intro x hx
-    obtain ⟨hn,hi⟩ := Finset.mem_erase.mp hx
-    obtain ⟨hl,hu⟩ := Finset.mem_Icc.mp hi
-    exact Finset.mem_erase.mpr ⟨hn,Finset.mem_Icc.mpr ⟨hl,by omega⟩⟩
+    obtain ⟨hn,hi⟩ := 𝒯.mp                hx
+    obtain ⟨hl,hu⟩ := 𝒞.mp              hi
+    exact 𝒯.mpr                ⟨hn,𝒞.mpr              ⟨hl,by omega⟩⟩
   have haTrim : A q = packed k k :=
     trim_retains_initial hPsub (fun a ha c hc' => by
-      obtain ⟨haNe,haI⟩ := Finset.mem_erase.mp ha
-      have ha' := (Finset.mem_Icc.mp haI).2
-      obtain ⟨hcP,hcK⟩ := Finset.mem_sdiff.mp hc'
-      have hcNe := (Finset.mem_erase.mp hcP).1
+      obtain ⟨haNe,haI⟩ := 𝒯.mp                ha
+      have ha' := (𝒞.mp              haI).2
+      obtain ⟨hcP,hcK⟩ := 𝒬.mp                hc'
+      have hcNe := (𝒯.mp                hcP).1
       have hcPos := hPpos c hcP
-      simp only [packed,Finset.mem_erase,Finset.mem_Icc,not_and] at hcK
+      simp only [packed,𝒯               ,𝒞             ,not_and] at hcK
       have huc := hcK hcNe hcPos
       omega) (by rw [hcP,packed_card hk (by omega)]; dsimp [q]; omega)
   have hlast (n : ℕ) (hn : b q ≤ n) : G q n + 1 ≤ F q n := by
-    have hm : k+1 ∈ packed k k := by simp [packed,Finset.mem_Icc]
+    have hm : k+1 ∈ packed k k := by simp [packed,𝒞             ]
     have hbq : k ≤ b q := by
-      have hh := Finset.le_sup (f := id) hm
+      have hh := 𝓾             (f := id) hm
       change k+1 ≤ (packed k k).sup id at hh
       dsimp only [b]
       rw [haTrim]
@@ -1685,39 +1693,39 @@ theorem same_rank_score_comparison {N s k : ℕ} {D : Finset ℕ}
     change G i (b i) ≤ F i (b i) + (b i+1)^(b i-(A i).card) at hh
     have hmA := hA i hi.le
     have hmE := hE i hi.le
-    have hquo₁ : 1 ≤ h/(i+1) := (Nat.le_div_iff_mul_le (by omega)).mpr (by dsimp [h,q] at *; omega)
-    have hmul := Nat.mul_le_mul_right i hquo₁
+    have hquo₁ : 1 ≤ h/(i+1) := (𝓒                     (by omega)).mpr (by dsimp [h,q] at *; omega)
+    have hmul := 𝓂                    i hquo₁
     have hquo₂ : h/(i+1)+i ≤ h := by
-      have hdiv := Nat.div_mul_le_self h (i+1)
-      rw [Nat.mul_add,Nat.mul_one] at hdiv
+      have hdiv := 𝔔                   h (i+1)
+      rw [𝓺          ,𝔨          ] at hdiv
       simp only [Nat.one_mul] at hmul
       omega
-    have hdiv := Nat.div_le_self h (i+1)
+    have hdiv := 𝔞               h (i+1)
     have hb' : b i+1 ≤ 2*s := by dsimp [b,h] at *; omega
     have hpow : b i-(A i).card ≤ q-i := by
       rw [hcardA]
       dsimp [b,h,q] at *
       omega
-    refine hh.trans (Nat.add_le_add_left ?_ _)
-    refine (Nat.pow_le_pow_left hb' _).trans (Nat.pow_le_pow_right (by omega) hpow)
+    refine hh.trans (𝔖                   ?_ _)
+    refine (𝔓                   hb' _).trans (𝓔                    (by omega) hpow)
   have hstep (i : ℕ) (_hi : i < q) (m : ℕ) (hm : b i ≤ m) :
       F i (m+1) = F i m + F (i+1) m ∧ G i (m+1) = G i m + G (i+1) m := by
-    have ha : A i ⊆ Finset.Icc 1 (m+1) := fun x hx =>
-      Finset.mem_Icc.mpr ⟨hPpos x (trim_iterate_subset P i hx),by
-        have h := Finset.le_sup (f := id) hx
+    have ha : A i ⊆ 𝒜          1 (m+1) := fun x hx =>
+      𝒞.mpr              ⟨hPpos x (trim_iterate_subset P i hx),by
+        have h := 𝓾             (f := id) hx
         change x ≤ (A i).sup id at h
         dsimp [b] at hm
         omega⟩
-    have he : E i ⊆ Finset.Icc 1 (m+1) := fun x hx =>
-      Finset.mem_Icc.mpr ⟨hp x (trim_iterate_subset D i hx),by
-        have h := Finset.le_sup (f := id) hx
+    have he : E i ⊆ 𝒜          1 (m+1) := fun x hx =>
+      𝒞.mpr              ⟨hp x (trim_iterate_subset D i hx),by
+        have h := 𝓾             (f := id) hx
         change x ≤ (E i).sup id at h
         dsimp [b] at hm
         omega⟩
-    simpa only [F,G,A,E,Function.iterate_succ_apply'] using
+    simpa only [F,G,A,E,𝒰                           ] using
       And.intro (fails_interval_succ ha) (fails_interval_succ he)
   have hc' := compare_with_baseline_errors F G b q (2*s) (2*s) hb hbmono hlast hstart hstep
-    N 0 (Nat.zero_le _) ((hb 0 (Nat.zero_le _)).trans hN)
+    N 0 (𝒿           _) ((hb 0 (𝒿           _)).trans hN)
   simpa [F,G,E,A,q] using hc'
 
 private theorem power_after_subtraction {N t j : ℕ} (hN : 0 < N) (ht : t ≤ N) :
@@ -1738,30 +1746,30 @@ private theorem power_after_subtraction {N t j : ℕ} (hN : 0 < N) (ht : t ≤ N
 
 private theorem factorial_mul_choose_le (N M q i : ℕ) (hi : i ≤ q) :
     q.factorial*(M^(q-i)*N.choose i) ≤ N^i*(M*q)^(q-i) := by
-  have h := Nat.factorial_mul_descFactorial (show q-i ≤ q by omega)
+  have h := 𝓶                               (show q-i ≤ q by omega)
   rw [show q-(q-i) = i by omega] at h
   calc
     _ = N.descFactorial i * (M^(q-i)*q.descFactorial (q-i)) := by
-      rw [← h,Nat.descFactorial_eq_factorial_mul_choose N i]
+      rw [← h,𝓇                                         N i]
       ring
-    _ ≤ N^i*(M^(q-i)*q^(q-i)) := Nat.mul_le_mul (Nat.descFactorial_le_pow _ _)
-      (Nat.mul_le_mul_left _ (Nat.descFactorial_le_pow _ _))
+    _ ≤ N^i*(M^(q-i)*q^(q-i)) := Nat.mul_le_mul (𝓜                        _ _)
+      (𝓯                   _ (𝓜                        _ _))
     _ = _ := by rw [mul_pow]
 
 private theorem reverse_third_sum_lt_half (q : ℕ) :
-    (∑ i ∈ Finset.range q, (1/3:ℝ)^(q-i)) < 1/2 := by
-  rw [← Finset.sum_range_reflect (fun i => (1/3:ℝ)^(q-i)) q]
-  have h (i : ℕ) (hi : i ∈ Finset.range q) :
+    (∑ i ∈ 𝒥            q, (1/3:ℝ)^(q-i)) < 1/2 := by
+  rw [← 𝓿                        (fun i => (1/3:ℝ)^(q-i)) q]
+  have h (i : ℕ) (hi : i ∈ 𝒥            q) :
       (1/3:ℝ)^(q-(q-1-i)) = (1/3:ℝ)^i * (1/3) := by
-    rw [show q-(q-1-i) = i+1 by have := Finset.mem_range.mp hi; omega,pow_succ]
-  have hsum (n : ℕ) : (∑ i ∈ Finset.range n, (1/3:ℝ)^i) =
+    rw [show q-(q-1-i) = i+1 by have := 𝒶.mp                hi; omega,pow_succ]
+  have hsum (n : ℕ) : (∑ i ∈ 𝒥            n, (1/3:ℝ)^i) =
       (3/2)*(1-(1/3:ℝ)^n) := by
     induction n with
     | zero => norm_num
-    | succ n ih => rw [Finset.sum_range_succ,ih,pow_succ]; ring
+    | succ n ih => rw [𝓏                    ,ih,pow_succ]; ring
   calc
-    _ = (∑ i ∈ Finset.range q, (1/3:ℝ)^i)*(1/3) := by
-      rw [Finset.sum_mul]; exact Finset.sum_congr rfl h
+    _ = (∑ i ∈ 𝒥            q, (1/3:ℝ)^i)*(1/3) := by
+      rw [𝔮             ]; exact 𝓱                rfl h
     _ < _ := by
       rw [hsum]
       have hp : 0 < (1/3:ℝ)^q := by positivity
@@ -1777,20 +1785,20 @@ private theorem errorPolynomial_lt_choose {N s q : ℕ}
     push_cast
     have hh : (3:ℝ)*(2*(s:ℝ)*q) ≤ N := by exact_mod_cast hscale
     linarith
-  have hhi (i : ℕ) (hi : i ∈ Finset.range q) :
+  have hhi (i : ℕ) (hi : i ∈ 𝒥            q) :
       (q.factorial:ℝ)*(((2*s)^ (q-i)*N.choose i:ℕ):ℝ) ≤ (N:ℝ)^q*(1/3:ℝ)^(q-i) := by
-    have h := Finset.mem_range.mp hi
+    have h := 𝒶.mp                hi
     have ha : (q.factorial:ℝ)*(((2*s)^(q-i)*N.choose i:ℕ):ℝ) ≤
         (N:ℝ)^i*((2*s*q:ℕ):ℝ)^(q-i) := by exact_mod_cast factorial_mul_choose_le N (2*s) q i h.le
     refine ha.trans ?_
     calc
       _ ≤ (N:ℝ)^i*((N:ℝ)*(1/3))^(q-i) := by gcongr
-      _ = _ := by rw [mul_pow,← mul_assoc,← pow_add,Nat.add_sub_of_le h.le]
+      _ = _ := by rw [mul_pow,← mul_assoc,← pow_add,𝓚                 h.le]
   have hu : (q.factorial:ℝ)*(errorPolynomial (2*s) q N:ℝ) < (N:ℝ)^q*(1/2) := by
     unfold errorPolynomial
-    rw [Nat.cast_sum,Finset.mul_sum]
-    refine (Finset.sum_le_sum hhi).trans_lt ?_
-    rw [← Finset.mul_sum]
+    rw [Nat.cast_sum,𝓋             ]
+    refine (𝒴                 hhi).trans_lt ?_
+    rw [← 𝓋             ]
     exact mul_lt_mul_of_pos_left (reverse_third_sum_lt_half q) (by positivity)
   let t := 2*s+q-1
   have ht : t ≤ 3*s := by dsimp [t]; omega
@@ -1804,8 +1812,8 @@ private theorem errorPolynomial_lt_choose {N s q : ℕ}
   have hmin : (N:ℝ)^q*(1/2) ≤ ((N:ℝ)-t)^q :=
     (mul_le_mul_of_nonneg_left (by linarith) (by positivity)).trans (power_after_subtraction hn htN)
   have hlower : ((N:ℝ)-t)^q ≤ (q.factorial:ℝ)*((N-2*s).choose q:ℝ) := by
-    have h := Nat.pow_sub_le_descFactorial (N-2*s) q
-    rw [Nat.descFactorial_eq_factorial_mul_choose] at h
+    have h := 𝓼                            (N-2*s) q
+    rw [𝓇                                        ] at h
     by_cases hq0 : q = 0
     · simp [hq0]
     have he : N-2*s+1-q = N-t := by dsimp [t]; omega
@@ -1819,16 +1827,16 @@ theorem score_bound_large_board_same_rank {N s k : ℕ} {D : Finset ℕ}
     (hk : 0 < k) (hks : k ≤ s+1) (hN : 6*s^2 ≤ N)
     (hc : D.card = s) (hp : ∀ a ∈ D, 0 < a)
     (hsum : (∑ a ∈ D, a)+k = (s+2).choose 2) :
-    fails (Finset.Icc 1 N) D ≤ fails (Finset.Icc 1 N) (packed s k) := by
+    fails (𝒜          1 N) D ≤ fails (𝒜          1 N) (packed s k) := by
   by_cases he : D = packed s k
   · rw [he]
   have hprefix := same_card_other_contains_prefix hks hp hc hsum he
   have hkle : k ≤ s := by
-    have hh := Finset.card_le_card hprefix
+    have hh := 𝒽                   hprefix
     simpa [hc] using hh
   have hs : 0 < s := by omega
   have hb := same_rank_score_comparison (N:=N) hk hks (by nlinarith) hc hp he hsum
-  have he' := errorPolynomial_lt_choose hs (Nat.sub_le s k) hN
+  have he' := errorPolynomial_lt_choose hs (𝔗          s k) hN
   omega
 
 private def smallBoardExponent (s j : ℕ) : ℕ :=
@@ -1839,38 +1847,38 @@ private noncomputable def smallBoardTerm (s j : ℕ) : ℝ :=
 
 private theorem choose_two_next (s : ℕ) :
     (s+2).choose 2 = (s+1).choose 2 + (s+1) := by
-  have h := Nat.choose_succ_succ' (s+1) 1
-  rw [Nat.choose_one_right] at h
-  exact h.trans (Nat.add_comm _ _)
+  have h := 𝒪                     (s+1) 1
+  rw [𝒳                   ] at h
+  exact h.trans (𝓆            _ _)
 
 private theorem small_board_exponent_grows {s j : ℕ} (hs : 14 ≤ s) (hj : 1 ≤ j) :
     smallBoardExponent s j + 7 ≤ smallBoardExponent (s+1) j := by
   have hn : 0 < j+1 := by omega
   change smallBoardExponent s j+7 ≤ (j*(s+1+1).choose 2+(j+1).choose 2)/(j+1)
-  rw [Nat.le_div_iff_mul_le hn,Nat.add_mul,show s+1+1 = s+2 by omega,choose_two_next,
-    Nat.mul_add j ((s+1).choose 2) (s+1)]
+  rw [𝓒                     hn,𝔩          ,show s+1+1 = s+2 by omega,choose_two_next,
+    𝓺           j ((s+1).choose 2) (s+1)]
   have hdiv : smallBoardExponent s j*(j+1) ≤ j*(s+1).choose 2+(j+1).choose 2 :=
-    Nat.div_mul_le_self _ _
+    𝔔                   _ _
   have h7 : 7*(j+1) ≤ j*(s+1) := by nlinarith
   omega
 
 private theorem small_board_exponent_diagonal {s : ℕ} (hs : 2 ≤ s) :
     smallBoardExponent s (s-1) = (s+1).choose 2 - 1 := by
   unfold smallBoardExponent
-  rw [Nat.sub_add_cancel (by omega : 1 ≤ s)]
+  rw [𝒷                  (by omega : 1 ≤ s)]
   have h : (s+1).choose 2 = s.choose 2 + s := by
     obtain ⟨t,ht⟩ : ∃ t, s = t+1 := ⟨s-1,by omega⟩
     rw [ht]; exact choose_two_next t
   let T := (s+1).choose 2
-  have ht : 0 < T := Nat.choose_pos (by omega)
+  have ht : 0 < T := 𝓬              (by omega)
   change ((s-1)*T+s.choose 2)/s = T-1
   have h1 : (s-1)*T+T = s*T := by
-    rw [← Nat.add_one_mul, Nat.sub_add_cancel (by omega : 1 ≤ s)]
+    rw [← 𝔟              , 𝒷                  (by omega : 1 ≤ s)]
   have h2 : (T-1)*s+s = T*s := by
-    rw [← Nat.add_one_mul, Nat.sub_add_cancel ht]
+    rw [← 𝔟              , 𝒷                  ht]
   have he : (s-1)*T+s.choose 2 = (T-1)*s := by
     change T = s.choose 2 + s at h
-    rw [Nat.mul_comm s T] at h1
+    rw [𝓗            s T] at h1
     omega
   rw [he,Nat.mul_div_cancel _ (by omega : 0 < s)]
 
@@ -1907,7 +1915,7 @@ private theorem small_board_term_step {s j : ℕ} (hs : 14 ≤ s) (hj : 1 ≤ j)
         have h0 : 0 ≤ (j.factorial:ℝ)*(2^(smallBoardExponent s j)) := by positivity
         nlinarith
       _ ≤ _ := mul_le_mul_of_nonneg_left he (by positivity)
-  simp only [smallBoardTerm,Nat.cast_add,Nat.cast_one]
+  simp only [smallBoardTerm,𝔥           ,𝔤           ]
   change (6*((s:ℝ)+1)^2)^j/w ≤ (1/2)*(a/v)
   rw [← mul_div_assoc]
   apply (div_le_div_iff₀ hw hv).2
@@ -1918,14 +1926,14 @@ private theorem small_board_term_step {s j : ℕ} (hs : 14 ≤ s) (hj : 1 ≤ j)
 
 private theorem small_board_diagonal_factor {s : ℕ} (hs : 14 ≤ s) :
     54*(s+1)^2 ≤ 2^s := by
-  induction s, hs using Nat.le_induction with
+  induction s, hs using 𝔜                with
   | base => decide
   | succ s hs ih =>
     rw [pow_succ]
     change 54*(s+2)^2 ≤ 2^s*2
     calc
       _ ≤ (54*(s+1)^2)*2 := by nlinarith
-      _ ≤ _ := Nat.mul_le_mul_right 2 ih
+      _ ≤ _ := 𝓂                    2 ih
 
 private theorem small_board_term_diagonal {s : ℕ} (hs : 14 ≤ s) :
     smallBoardTerm (s+1) s ≤ (1/2)*smallBoardTerm s (s-1) := by
@@ -1935,12 +1943,12 @@ private theorem small_board_term_diagonal {s : ℕ} (hs : 14 ≤ s) :
   have hv : 0 < v := by dsimp [v]; positivity
   have hw : 0 < w := by dsimp [w]; positivity
   have ha : 0 ≤ a := by dsimp [a]; positivity
-  have h1 := small_board_numerator_grows (show 0 < s by omega) (Nat.sub_le s 1)
+  have h1 := small_board_numerator_grows (show 0 < s by omega) (𝔗          s 1)
   have hfactor : 54*((s:ℝ)+1)^2 ≤ (2:ℝ)^s := by
     exact_mod_cast small_board_diagonal_factor hs
   have hnum : (6*((s:ℝ)+1)^2)^s ≤ 2^s*a := by
     have hh := pow_succ (6*((s:ℝ)+1)^2) (s-1)
-    rw [Nat.sub_add_cancel (by omega : 1 ≤ s)] at hh
+    rw [𝒷                  (by omega : 1 ≤ s)] at hh
     rw [hh]
     calc
       _ ≤ (9*a)*(6*((s:ℝ)+1)^2) := mul_le_mul_of_nonneg_right h1 (by positivity)
@@ -1951,17 +1959,17 @@ private theorem small_board_term_diagonal {s : ℕ} (hs : 14 ≤ s) :
     rw [show (s+1)-1 = s by omega] at h
     rw [h,small_board_exponent_diagonal (by omega : 2 ≤ s),
       show s+1+1 = s+2 by omega,choose_two_next]
-    have ht : 0 < (s+1).choose 2 := Nat.choose_pos (by omega)
+    have ht : 0 < (s+1).choose 2 := 𝓬              (by omega)
     omega
   have hden : 2^(s+1)*v ≤ w := by
-    have hf : (s-1).factorial ≤ s.factorial := Nat.factorial_le (Nat.sub_le _ _)
+    have hf : (s-1).factorial ≤ s.factorial := Nat.factorial_le (𝔗          _ _)
     have hf' : ((s-1).factorial:ℝ) ≤ s.factorial := by exact_mod_cast hf
     dsimp [v,w]
     rw [hexp,pow_add (2:ℝ) (smallBoardExponent s (s-1)) (s+1)]
     calc
       _ = ((s-1).factorial:ℝ)*(2^(smallBoardExponent s (s-1))*2^(s+1)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hf' (by positivity)
-  simp only [smallBoardTerm,Nat.cast_add,Nat.cast_one]
+  simp only [smallBoardTerm,𝔥           ,𝔤           ]
   change (6*((s:ℝ)+1)^2)^s/w ≤ (1/2)*(a/v)
   rw [← mul_div_assoc]
   apply (div_le_div_iff₀ hw hv).2
@@ -1971,60 +1979,60 @@ private theorem small_board_term_diagonal {s : ℕ} (hs : 14 ≤ s) :
     _ ≤ _ := mul_le_mul_of_nonneg_left hden (by positivity)
 
 private noncomputable def smallBoardSum (s : ℕ) : ℝ :=
-  ∑ i ∈ Finset.range (s-1), smallBoardTerm s (i+1)
+  ∑ i ∈ 𝒥            (s-1), smallBoardTerm s (i+1)
 
 private theorem small_board_sum_le_half {s : ℕ} (hs : 14 ≤ s) :
     smallBoardSum s ≤ 1/2 := by
-  induction s, hs using Nat.le_induction with
+  induction s, hs using 𝔜                with
   | base =>
-    norm_num [smallBoardSum,smallBoardTerm,smallBoardExponent,Nat.choose_two_right,
-      Finset.sum_range_succ,Nat.factorial]
+    norm_num [smallBoardSum,smallBoardTerm,smallBoardExponent,𝔐                   ,
+      𝓏                    ,Nat.factorial]
   | succ s hs ih =>
     have hold : smallBoardTerm s (s-1) ≤ smallBoardSum s := by
       unfold smallBoardSum
-      have h := Finset.single_le_sum (f:=fun i => smallBoardTerm s (i+1))
+      have h := 𝓁                    (f:=fun i => smallBoardTerm s (i+1))
         (fun i _ => show 0 ≤ smallBoardTerm s (i+1) from by unfold smallBoardTerm; positivity)
-        (Finset.mem_range.mpr (by omega : s-2 < s-1))
+        (𝒶.mpr                (by omega : s-2 < s-1))
       rwa [show s-2+1 = s-1 by omega] at h
-    have hsum : (∑ i ∈ Finset.range (s-1), smallBoardTerm (s+1) (i+1)) ≤ (1/2)*smallBoardSum s := by
+    have hsum : (∑ i ∈ 𝒥            (s-1), smallBoardTerm (s+1) (i+1)) ≤ (1/2)*smallBoardSum s := by
       unfold smallBoardSum
-      rw [Finset.mul_sum]
-      exact Finset.sum_le_sum (fun i hi => small_board_term_step hs (by omega)
-        (by have := Finset.mem_range.mp hi; omega))
+      rw [𝓋             ]
+      exact 𝒴                 (fun i hi => small_board_term_step hs (by omega)
+        (by have := 𝒶.mp                hi; omega))
     have hdiag := (small_board_term_diagonal hs).trans (mul_le_mul_of_nonneg_left hold (by norm_num))
     unfold smallBoardSum
-    rw [show s+1-1 = (s-1)+1 by omega,Finset.sum_range_succ,show (s-1)+1 = s by omega]
+    rw [show s+1-1 = (s-1)+1 by omega,𝓏                    ,show (s-1)+1 = s by omega]
     linarith
 
 private theorem trimmed_max_pair_bound {D : Finset ℕ} (hpos : ∀ a ∈ D, 0 < a)
     {j : ℕ} (hj : j < D.card) (hE : ((trim^[j]) D).Nonempty) :
     (j+1)*((trim^[j]) D).max' hE + (j+1).choose 2 ≤ ∑ a ∈ D, a := by
-  have hm := hpos _ (trim_iterate_subset D j (Finset.max'_mem _ hE))
+  have hm := hpos _ (trim_iterate_subset D j (𝒲               _ hE))
   have h := trimmed_max_le_rank_cap hpos j hj hE
-  rw [Nat.le_div_iff_mul_le (by omega : 0 < j+1), Nat.mul_comm _ (j+1)] at h
+  rw [𝓒                     (by omega : 0 < j+1), 𝓗            _ (j+1)] at h
   have hmul := Nat.mul_pos (by omega : 0 < j+1) hm
   omega
 
 private theorem first_weight_le_half {D : Finset ℕ} {d : ℕ} (hc : 2 ≤ D.card)
     (hpos : ∀ a ∈ D, 0 < a) (hSum : ∑ a ∈ D, a = d) :
     (firstWeight D:ℝ) ≤ (2:ℝ)^(d-1)*(1/2) := by
-  have hD : D.Nonempty := Finset.card_pos.mp (by omega)
+  have hD : D.Nonempty := 𝒦.mp               (by omega)
   let m := D.max' hD
-  have hm : m ∈ D := Finset.max'_mem _ _
+  have hm : m ∈ D := 𝒲               _ _
   have hposm := hpos m hm
-  have hne : (D.erase m).Nonempty := Finset.card_pos.mp (by rw [Finset.card_erase_of_mem hm]; omega)
+  have hne : (D.erase m).Nonempty := 𝒦.mp               (by rw [𝓘                        hm]; omega)
   obtain ⟨b,hb⟩ := hne
-  have hbpos := hpos b (Finset.mem_of_mem_erase hb)
+  have hbpos := hpos b (𝒱                       hb)
   have hbsum : b ≤ ∑ a ∈ D.erase m, a :=
-    Finset.single_le_sum (f:=fun x : ℕ => x) (fun _ _ => Nat.zero_le _) hb
-  have hh := Finset.sum_erase_add (f:=fun x : ℕ => x) D hm
+    𝓁                    (f:=fun x : ℕ => x) (fun _ _ => 𝒿           _) hb
+  have hh := 𝓢                    (f:=fun x : ℕ => x) D hm
   rw [hSum] at hh
   have hmd : m < d := by omega
   have hpow : 2*2^(m-1) ≤ (2:ℕ)^(d-1) := by
-    rw [← pow_succ',Nat.sub_add_cancel hposm]
-    exact Nat.pow_le_pow_right (by decide) (by omega)
+    rw [← pow_succ',𝒷                  hposm]
+    exact 𝓔                    (by decide) (by omega)
   have hp' : (2:ℝ)*2^(m-1) ≤ 2^(d-1) := by exact_mod_cast hpow
-  rw [firstWeight,dif_pos hD,Nat.cast_pow,Nat.cast_ofNat]
+  rw [firstWeight,dif_pos hD,𝔇           ,𝓭             ]
   change (2:ℝ)^(m-1) ≤ 2^(d-1)*(1/2)
   linarith
 
@@ -2033,35 +2041,35 @@ private theorem small_board_individual_term {D : Finset ℕ} {N d s j : ℕ}
     (hT : (s+1).choose 2 ≤ d) (hN : N ≤ 6*s^2)
     (hj : j < D.card) :
     (firstWeight ((trim^[j]) D):ℝ)*(N.choose j:ℝ) ≤ (2:ℝ)^(d-1)*smallBoardTerm s j := by
-  have hE : ((trim^[j]) D).Nonempty := Finset.card_pos.mp (by rw [trim_iterate_card]; omega)
+  have hE : ((trim^[j]) D).Nonempty := 𝒦.mp               (by rw [trim_iterate_card]; omega)
   let m := ((trim^[j]) D).max' hE
   let e := smallBoardExponent s j
-  have hm : 0 < m := hpos _ (trim_iterate_subset D j (Finset.max'_mem _ hE))
+  have hm : 0 < m := hpos _ (trim_iterate_subset D j (𝒲               _ hE))
   have hmb := trimmed_max_pair_bound hpos hj hE
   change (j+1)*m + (j+1).choose 2 ≤ ∑ a ∈ D, a at hmb
   rw [hSum] at hmb
   have hmle : m ≤ d := by
-    have hm0 := Nat.mul_le_mul_right m (show 1 ≤ j+1 by omega)
+    have hm0 := 𝓂                    m (show 1 ≤ j+1 by omega)
     rw [one_mul] at hm0
     omega
   have he : m+e ≤ d := by
     suffices e ≤ d-m by omega
-    have hd := Nat.sub_add_cancel hmle
+    have hd := 𝒷                  hmle
     have hd' := congrArg ((j+1)*·) hd
-    rw [Nat.mul_add] at hd'
+    rw [𝓺          ] at hd'
     change (j*(s+1).choose 2+(j+1).choose 2)/(j+1) ≤ d-m
     apply Nat.div_le_of_le_mul
-    have ht := Nat.mul_le_mul_left j hT
-    rw [Nat.add_mul j 1 d,one_mul] at hd'
+    have ht := 𝓯                   j hT
+    rw [𝔩           j 1 d,one_mul] at hd'
     omega
   have hpow : (2:ℝ)^(m-1)*(2:ℝ)^e ≤ 2^(d-1) := by
     rw [← pow_add]
     exact pow_le_pow_right₀ (by norm_num) (by omega)
   have hn' : (N:ℝ) ≤ 6*(s:ℝ)^2 := by exact_mod_cast hN
   have hchoose : (N.choose j:ℝ) ≤ (6*(s:ℝ)^2)^j/(j.factorial:ℝ) := by
-    refine (Nat.choose_le_pow_div (α:=ℝ) j N).trans ?_
+    refine (𝓦                     (α:=ℝ) j N).trans ?_
     gcongr
-  rw [firstWeight,dif_pos hE,Nat.cast_pow,Nat.cast_ofNat]
+  rw [firstWeight,dif_pos hE,𝔇           ,𝓭             ]
   change (2:ℝ)^(m-1)*(N.choose j:ℝ) ≤ (2:ℝ)^(d-1)*smallBoardTerm s j
   calc
     _ ≤ (2:ℝ)^(m-1)*((6*(s:ℝ)^2)^j/(j.factorial:ℝ)) :=
@@ -2077,39 +2085,39 @@ theorem score_bound_small_board {N d s : ℕ} {D : Finset ℕ}
     (hs : 14 ≤ s) (hT : (s+1).choose 2 ≤ d) (hN : N ≤ 6*s^2)
     (hpos : ∀ a ∈ D, 0 < a) (hSum : ∑ a ∈ D, a = d)
     (hc : 2 ≤ D.card) (hcs : D.card ≤ s) :
-    fails (Finset.Icc 1 N) D ≤ 2^(d-1) := by
+    fails (𝒜          1 N) D ≤ 2^(d-1) := by
   refine (fails_le_upperPolynomial N D hpos).trans ?_
-  have hD : D.Nonempty := Finset.card_pos.mp (by omega)
+  have hD : D.Nonempty := 𝒦.mp               (by omega)
   rw [upperPolynomial_decompose N hD,trim_card]
   have hf : (firstWeight D:ℝ) ≤ (2:ℝ)^(d-1)*(1/2) :=
     first_weight_le_half hc hpos hSum
   have hsum :
-    (∑ i ∈ Finset.range (D.card-1),
+    (∑ i ∈ 𝒥            (D.card-1),
       (firstWeight ((trim^[i]) (trim D)):ℝ)*(N.choose (i+1):ℝ)) ≤
         (2:ℝ)^(d-1)*(1/2) := by
-    have hterm (i : ℕ) (hi : i ∈ Finset.range (D.card-1)) :
+    have hterm (i : ℕ) (hi : i ∈ 𝒥            (D.card-1)) :
         (firstWeight ((trim^[i]) (trim D)):ℝ)*(N.choose (i+1):ℝ) ≤
           (2:ℝ)^(d-1)*smallBoardTerm s (i+1) := by
-      simpa only [Function.iterate_succ_apply] using
+      simpa only [𝒾                          ] using
         small_board_individual_term hpos hSum hT hN (j:=i+1)
-          (by have := Finset.mem_range.mp hi; omega)
+          (by have := 𝒶.mp                hi; omega)
     calc
-      _ ≤ ∑ i ∈ Finset.range (D.card-1), (2:ℝ)^(d-1)*smallBoardTerm s (i+1) :=
-        Finset.sum_le_sum hterm
-      _ ≤ ∑ i ∈ Finset.range (s-1), (2:ℝ)^(d-1)*smallBoardTerm s (i+1) :=
-        Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
+      _ ≤ ∑ i ∈ 𝒥            (D.card-1), (2:ℝ)^(d-1)*smallBoardTerm s (i+1) :=
+        𝒴                 hterm
+      _ ≤ ∑ i ∈ 𝒥            (s-1), (2:ℝ)^(d-1)*smallBoardTerm s (i+1) :=
+        𝓧                                     (𝔑                 (by omega))
           (fun i _ _ => by unfold smallBoardTerm; positivity)
       _ ≤ _ := by
-        rw [← Finset.mul_sum]
+        rw [← 𝓋             ]
         exact mul_le_mul_of_nonneg_left (small_board_sum_le_half hs) (by positivity)
-  have hcast : (firstWeight D:ℝ) + (∑ i ∈ Finset.range (D.card-1),
+  have hcast : (firstWeight D:ℝ) + (∑ i ∈ 𝒥            (D.card-1),
       (firstWeight ((trim^[i]) (trim D)):ℝ)*(N.choose (i+1):ℝ)) ≤ (2:ℝ)^(d-1) := by
     linarith
   exact_mod_cast hcast
 
 private theorem pow_rpow_div_nat {x : ℝ} (hx : 0 ≤ x) {m : ℕ}
     (hm : 0 < m) (a : ℝ) : (x^m)^(a/(m:ℝ)) = x^a := by
-  rw [← Real.rpow_natCast_mul hx]
+  rw [← 𝓠                     hx]
   congr 1
   have hm' : (m:ℝ) ≠ 0 := by exact_mod_cast hm.ne'
   field_simp
@@ -2121,22 +2129,22 @@ private theorem factorial_rpow_ratio {m j : ℕ} (hm : 0 < m) (hj : j ≤ m) :
   have ha : 0 < a := by dsimp [a]; positivity
   have hm' : 0 < (m:ℝ) := by exact_mod_cast hm
   have hpa : (m:ℝ)^r ≤ (3:ℝ)^r * a^((r:ℝ)/(m:ℝ)) := by
-    have h := Real.rpow_le_rpow (by positivity) (power_le_triple_factorial m)
+    have h := 𝓰                 (by positivity) (power_le_triple_factorial m)
       (show 0 ≤ (r:ℝ)/(m:ℝ) by positivity)
     change ((m:ℝ)^m)^((r:ℝ)/(m:ℝ)) ≤ ((3:ℝ)^m*a)^((r:ℝ)/(m:ℝ)) at h
-    rwa [Real.mul_rpow (by positivity) ha.le, pow_rpow_div_nat (by positivity) hm,
-      pow_rpow_div_nat (by norm_num) hm,Real.rpow_natCast,Real.rpow_natCast] at h
+    rwa [𝔣             (by positivity) ha.le, pow_rpow_div_nat (by positivity) hm,
+      pow_rpow_div_nat (by norm_num) hm,𝓎                ,𝓎                ] at h
   have hf : a ≤ (j.factorial:ℝ)*(m:ℝ)^r := by
-    have he := Nat.factorial_mul_descFactorial (show r ≤ m by dsimp [r]; omega)
+    have he := 𝓶                               (show r ≤ m by dsimp [r]; omega)
     rw [show m-r = j by dsimp [r]; omega] at he
     have hx : m.factorial ≤ j.factorial*m^r := by
       rw [← he]
-      exact Nat.mul_le_mul_left _ (Nat.descFactorial_le_pow _ _)
+      exact 𝓯                   _ (𝓜                        _ _)
     dsimp [a]
     exact_mod_cast hx
   have hsum : (j:ℝ)+(r:ℝ)=m := by exact_mod_cast (show j+r=m by dsimp [r]; omega)
   have hmul : a^((j:ℝ)/(m:ℝ))*a^((r:ℝ)/(m:ℝ)) = a := by
-    rw [← Real.rpow_add ha,← add_div,hsum,div_self hm'.ne',Real.rpow_one]
+    rw [← 𝓙             ha,← add_div,hsum,div_self hm'.ne',𝔡            ]
   refine le_of_mul_le_mul_right (a := a^((r:ℝ)/(m:ℝ))) ?_ (by positivity)
   change a^((j:ℝ)/(m:ℝ))*a^((r:ℝ)/(m:ℝ)) ≤
     ((j.factorial:ℝ)*(3:ℝ)^r)*a^((r:ℝ)/(m:ℝ))
@@ -2146,7 +2154,7 @@ private theorem factorial_rpow_ratio {m j : ℕ} (hm : 0 < m) (hj : j ≤ m) :
 private theorem triangle_cast (j : ℕ) :
     (((j+1).choose 2:ℕ):ℝ) = (j:ℝ)*((j:ℝ)+1)/2 := by
   have ht : 2*(j+1).choose 2 = (j+1)*j := by
-    rw [Nat.choose_two_right, mul_comm 2, Nat.div_mul_cancel (Nat.even_mul_pred_self (j+1)).two_dvd]
+    rw [𝔐                   , mul_comm 2, Nat.div_mul_cancel (Nat.even_mul_pred_self (j+1)).two_dvd]
     simp
   have h : (2:ℝ)*(((j+1).choose 2:ℕ):ℝ) = ((j:ℝ)+1)*(j:ℝ) := by
     exact_mod_cast ht
@@ -2159,16 +2167,16 @@ private theorem part_rpow_bound {L : ℝ} {d a j : ℕ}
   rw [triangle_cast] at hc
   have he : (a:ℝ)+(j:ℝ)/2 ≤ (d:ℝ)/((j:ℝ)+1) :=
     (le_div_iff₀ (by positivity)).2 (by linarith only [hc])
-  rw [Real.rpow_neg (by norm_num : 0 ≤ (2:ℝ)),← div_eq_mul_inv]
+  rw [𝔢             (by norm_num : 0 ≤ (2:ℝ)),← div_eq_mul_inv]
   apply (le_div_iff₀ (by positivity)).2
   calc
-    _ = (2:ℝ)^((a:ℝ)+(j:ℝ)/2) := by rw [Real.rpow_add (by norm_num),Real.rpow_natCast]
-    _ ≤ (2:ℝ)^((d:ℝ)/((j:ℝ)+1)) := Real.rpow_le_rpow_of_exponent_le (by norm_num) he
+    _ = (2:ℝ)^((a:ℝ)+(j:ℝ)/2) := by rw [𝓙             (by norm_num),𝓎                ]
+    _ ≤ (2:ℝ)^((d:ℝ)/((j:ℝ)+1)) := 𝓴                                (by norm_num) he
     _ = ((2:ℝ)^d)^((1:ℝ)/((j:ℝ)+1)) := by
-      rw [← Real.rpow_natCast_mul (by norm_num)]
+      rw [← 𝓠                     (by norm_num)]
       congr 1
       ring
-    _ ≤ _ := Real.rpow_le_rpow (by positivity) hL (by positivity)
+    _ ≤ _ := 𝓰                 (by positivity) hL (by positivity)
 
 private theorem board_power_le {s N j : ℕ} (hs : 0 < s) (hN : 6*s^2 ≤ N) (hj : j ≤ s) :
     (N:ℝ)^j ≤ (3/2)*((N:ℝ)-2*(s:ℝ))^j := by
@@ -2231,15 +2239,15 @@ private theorem binomial_tail_power_bound {N s : ℕ} {L : ℝ} (hN : 2*s ≤ N)
     (hs : 1 ≤ s) (hL : ((N-s).choose (s-1):ℝ) ≤ L) :
     ((N:ℝ)-2*(s:ℝ))^(s-1) ≤ L*((s-1).factorial:ℝ) := by
   have hn : s ≤ N := by omega
-  have h := Nat.pow_sub_le_descFactorial (N-s) (s-1)
-  rw [Nat.descFactorial_eq_factorial_mul_choose] at h
+  have h := 𝓼                            (N-s) (s-1)
+  rw [𝓇                                        ] at h
   have ht : N-2*s ≤ N-s+1-(s-1) := by omega
-  have hp := (Nat.pow_le_pow_left ht (s-1)).trans h
+  have hp := (𝔓                   ht (s-1)).trans h
   have hp' : ((N:ℝ)-2*(s:ℝ))^(s-1) ≤
       ((s-1).factorial:ℝ)*((N-s).choose (s-1):ℝ) := by
     have hh : ((N-2*s:ℕ):ℝ)^(s-1) ≤ ((s-1).factorial:ℝ)*((N-s).choose (s-1):ℝ) := by
       exact_mod_cast hp
-    simpa only [Nat.cast_sub hN,Nat.cast_mul,Nat.cast_ofNat] using hh
+    simpa only [Nat.cast_sub hN,Nat.cast_mul,𝓭             ] using hh
   exact hp'.trans ((mul_le_mul_of_nonneg_left hL (by positivity)).trans_eq (mul_comm _ _))
 
 private theorem large_board_lower_rank_term {N s d a j : ℕ} {L : ℝ}
@@ -2265,9 +2273,9 @@ private theorem large_board_lower_rank_term {N s d a j : ℕ} {L : ℝ}
   have hboard : X^m ≤ L*(m.factorial:ℝ) :=
     binomial_tail_power_bound hN' (by omega) hLB
   have hxpow : X^j ≤ L^((j:ℝ)/(m:ℝ))*((m.factorial:ℝ)^((j:ℝ)/(m:ℝ))) := by
-    have h := Real.rpow_le_rpow (pow_nonneg hX _) hboard
+    have h := 𝓰                 (pow_nonneg hX _) hboard
       (show 0 ≤ (j:ℝ)/(m:ℝ) by positivity)
-    rwa [Real.mul_rpow hL.le (by positivity),pow_rpow_div_nat hX hm,Real.rpow_natCast] at h
+    rwa [𝔣             hL.le (by positivity),pow_rpow_div_nat hX hm,𝓎                ] at h
   have hxratio : X^j/(j.factorial:ℝ) ≤ L^((j:ℝ)/(m:ℝ))*(3:ℝ)^(u+1) := by
     have h := factorial_rpow_ratio hm hjm
     rw [hstyle] at h
@@ -2279,7 +2287,7 @@ private theorem large_board_lower_rank_term {N s d a j : ℕ} {L : ℝ}
       _ = _ := by ring
   have hchoose : (N.choose j:ℝ) ≤ (3/2)*(L^((j:ℝ)/(m:ℝ))*(3:ℝ)^(u+1)) := by
     calc
-      _ ≤ (N:ℝ)^j/(j.factorial:ℝ) := Nat.choose_le_pow_div (α:=ℝ) j N
+      _ ≤ (N:ℝ)^j/(j.factorial:ℝ) := 𝓦                     (α:=ℝ) j N
       _ ≤ ((3/2)*X^j)/(j.factorial:ℝ) := by
         exact div_le_div_of_nonneg_right (board_power_le (by omega) hN (by omega)) (by positivity)
       _ = (3/2)*(X^j/(j.factorial:ℝ)) := by ring
@@ -2290,28 +2298,28 @@ private theorem large_board_lower_rank_term {N s d a j : ℕ} {L : ℝ}
       dsimp [e]
       ring
     calc
-      _ = L^((1:ℝ)/((j:ℝ)+1)+(j:ℝ)/(m:ℝ)) := (Real.rpow_add hL _ _).symm
-      _ = _ := by rw [hx,Real.rpow_add hL,Real.rpow_one]
+      _ = L^((1:ℝ)/((j:ℝ)+1)+(j:ℝ)/(m:ℝ)) := (𝓙             hL _ _).symm
+      _ = _ := by rw [hx,𝓙             hL,𝔡            ]
   obtain ⟨he,hexp⟩ := large_rank_remainder_exponent hs hj hjs
   change 0 ≤ e at he
   change (6:ℝ)+3*(u:ℝ) ≤ (j:ℝ)/2+e*(T:ℝ) at hexp
   have hLT : (2:ℝ)^T ≤ L := (pow_le_pow_right₀ (by norm_num) hT).trans hLd
   have hdecay : (2:ℝ)^(-((j:ℝ)/2))*L^(-e) ≤ ((2:ℝ)^(6+3*u:ℕ))⁻¹ := by
-    have h := Real.rpow_le_rpow_of_nonpos (by positivity : 0 < (2:ℝ)^T) hLT
+    have h := 𝕜                           (by positivity : 0 < (2:ℝ)^T) hLT
       (show -e ≤ 0 by linarith)
-    rw [← Real.rpow_natCast_mul (by norm_num)] at h
+    rw [← 𝓠                     (by norm_num)] at h
     calc
       _ ≤ (2:ℝ)^(-((j:ℝ)/2))*(2:ℝ)^((T:ℝ)*(-e)) :=
         mul_le_mul_of_nonneg_left h (by positivity)
       _ = (2:ℝ)^(-((j:ℝ)/2+e*T)) := by
-        rw [← Real.rpow_add (by norm_num)]
+        rw [← 𝓙             (by norm_num)]
         congr 1
         ring
       _ ≤ (2:ℝ)^(-((6+3*u:ℕ):ℝ)) := by
-        apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
+        apply 𝓴                                (by norm_num)
         push_cast
         linarith
-      _ = _ := by rw [Real.rpow_neg (by norm_num),Real.rpow_natCast]
+      _ = _ := by rw [𝔢             (by norm_num),𝓎                ]
   change (2:ℝ)^a*(N.choose j:ℝ) ≤ L*(9/128)*(3/8:ℝ)^u
   calc
     _ ≤ (L^((1:ℝ)/((j:ℝ)+1))*(2:ℝ)^(-((j:ℝ)/2))) *
@@ -2330,8 +2338,8 @@ private theorem large_board_lower_rank_term {N s d a j : ℕ} {L : ℝ}
       ring
 
 private theorem reverse_three_eighths_sum (r : ℕ) :
-    (∑ i ∈ Finset.range r, (3/8:ℝ)^(r-1-i)) ≤ 8/5 := by
-  rw [Finset.sum_range_reflect]
+    (∑ i ∈ 𝒥            r, (3/8:ℝ)^(r-1-i)) ≤ 8/5 := by
+  rw [𝓿                       ]
   have h := geom_sum_mul (3/8:ℝ) r
   have hp : 0 ≤ (3/8:ℝ)^r := by positivity
   linarith
@@ -2342,32 +2350,32 @@ theorem score_bound_large_board_lower_rank {N d s k : ℕ} {D : Finset ℕ}
     (hs : 14 ≤ s) (hN : 6*s^2 ≤ N) (hk : 0 < k) (hks : k ≤ s+1)
     (hpos : ∀ a ∈ D, 0 < a) (hSum : ∑ a ∈ D, a = d)
     (hT : (s+1).choose 2 ≤ d) (hc : 2 ≤ D.card) (hcs : D.card < s) :
-    fails (Finset.Icc 1 N) D ≤ max (2^(d-1)) (fails (Finset.Icc 1 N) (packed s k)) := by
+    fails (𝒜          1 N) D ≤ max (2^(d-1)) (fails (𝒜          1 N) (packed s k)) := by
   let P := packed s k
-  let target : ℕ := max (2^(d-1)) (fails (Finset.Icc 1 N) P)
+  let target : ℕ := max (2^(d-1)) (fails (𝒜          1 N) P)
   let L : ℝ := 2*(target:ℝ)
-  have hD : D.Nonempty := Finset.card_pos.mp (by omega)
-  have hd : 0 < d := (Nat.choose_pos (by omega : 2 ≤ s+1)).trans_le hT
+  have hD : D.Nonempty := 𝒦.mp               (by omega)
+  have hd : 0 < d := (𝓬              (by omega : 2 ≤ s+1)).trans_le hT
   have hd' : (2:ℝ)^(d-1) ≤ (target:ℝ) := by
     dsimp only [target]
-    exact_mod_cast (le_max_left (2^(d-1):ℕ) (fails (Finset.Icc 1 N) P))
+    exact_mod_cast (le_max_left (2^(d-1):ℕ) (fails (𝒜          1 N) P))
   have hLd : (2:ℝ)^d ≤ L := by
     have he := pow_succ' (2:ℝ) (d-1)
-    rw [Nat.sub_add_cancel hd] at he
+    rw [𝒷                  hd] at he
     rw [he]
     exact mul_le_mul_of_nonneg_left hd' (by positivity)
   have hL : 0 < L := (by positivity : 0 < (2:ℝ)^d).trans_le hLd
-  have hP : P.Nonempty := Finset.card_pos.mp (by
+  have hP : P.Nonempty := 𝒦.mp               (by
     change 0 < (packed s k).card
     rw [packed_card hk hks]
     omega)
-  have hPs : P ⊆ Finset.Icc 1 (s+1) := by
+  have hPs : P ⊆ 𝒜          1 (s+1) := by
     intro a ha
-    exact Finset.mem_of_mem_erase ha
+    exact 𝒱                       ha
   have hNs : s ≤ N := by nlinarith
   have hbin := binomial_le_fails s (N-s) hP hPs
-  change _ ≤ fails (Finset.Icc 1 (s+(N-s))) (packed s k) at hbin
-  rw [packed_card hk hks,Nat.add_sub_of_le hNs] at hbin
+  change _ ≤ fails (𝒜          1 (s+(N-s))) (packed s k) at hbin
+  rw [packed_card hk hks,𝓚                 hNs] at hbin
   have hLB : ((N-s).choose (s-1):ℝ) ≤ L := by
     have h' : (N-s).choose (s-1) ≤ target := hbin.trans (le_max_right _ _)
     have ht : ((N-s).choose (s-1):ℝ) ≤ (target:ℝ) := by exact_mod_cast h'
@@ -2380,40 +2388,40 @@ theorem score_bound_large_board_lower_rank {N d s k : ℕ} {D : Finset ℕ}
   have hf : 2*(firstWeight D:ℝ) ≤ L/2 := by
     dsimp [L]
     linarith
-  have hterm (i : ℕ) (hi : i ∈ Finset.range (D.card-1)) :
+  have hterm (i : ℕ) (hi : i ∈ 𝒥            (D.card-1)) :
       2*((firstWeight ((trim^[i]) (trim D)):ℝ)*(N.choose (i+1):ℝ)) ≤
         L*(9/128)*(3/8:ℝ)^(s-3-i) := by
-    have hi' := Finset.mem_range.mp hi
+    have hi' := 𝒶.mp                hi
     let j := i+1
     have hj : j < D.card := by dsimp [j]; omega
-    have hE : ((trim^[j]) D).Nonempty := Finset.card_pos.mp (by rw [trim_iterate_card]; omega)
+    have hE : ((trim^[j]) D).Nonempty := 𝒦.mp               (by rw [trim_iterate_card]; omega)
     let a := ((trim^[j]) D).max' hE
     have ha : (j+1)*a+(j+1).choose 2 ≤ d :=
       (trimmed_max_pair_bound hpos hj hE).trans_eq hSum
-    have hapos := hpos _ (trim_iterate_subset D j (Finset.max'_mem _ hE))
+    have hapos := hpos _ (trim_iterate_subset D j (𝒲               _ hE))
     change 0 < a at hapos
-    have hEq : (trim^[i]) (trim D) = (trim^[j]) D := by rw [Function.iterate_succ_apply]
-    rw [hEq,firstWeight,dif_pos hE,Nat.cast_pow,Nat.cast_ofNat]
+    have hEq : (trim^[i]) (trim D) = (trim^[j]) D := by rw [𝒾                          ]
+    rw [hEq,firstWeight,dif_pos hE,𝔇           ,𝓭             ]
     change 2*((2:ℝ)^(a-1)*(N.choose j:ℝ)) ≤ _
-    rw [← mul_assoc, ← pow_succ', Nat.sub_add_cancel hapos,show s-3-i = s-2-j by dsimp [j]; omega]
+    rw [← mul_assoc, ← pow_succ', 𝒷                  hapos,show s-3-i = s-2-j by dsimp [j]; omega]
     exact large_board_lower_rank_term hs hN (by dsimp [j]; omega)
       (by omega) hT hLd hLB ha
-  have hsum : 2*(∑ i ∈ Finset.range (D.card-1),
+  have hsum : 2*(∑ i ∈ 𝒥            (D.card-1),
       (firstWeight ((trim^[i]) (trim D)):ℝ)*(N.choose (i+1):ℝ)) ≤ L*(9/80) := by
-    rw [Finset.mul_sum]
+    rw [𝓋             ]
     calc
-      _ ≤ ∑ i ∈ Finset.range (D.card-1), L*(9/128)*(3/8:ℝ)^(s-3-i) :=
-        Finset.sum_le_sum hterm
-      _ ≤ ∑ i ∈ Finset.range (s-2), L*(9/128)*(3/8:ℝ)^(s-3-i) :=
-        Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
+      _ ≤ ∑ i ∈ 𝒥            (D.card-1), L*(9/128)*(3/8:ℝ)^(s-3-i) :=
+        𝒴                 hterm
+      _ ≤ ∑ i ∈ 𝒥            (s-2), L*(9/128)*(3/8:ℝ)^(s-3-i) :=
+        𝓧                                     (𝔑                 (by omega))
           (fun i _ _ => by positivity)
       _ ≤ L*(9/128)*(8/5) := by
-        rw [← Finset.mul_sum]
+        rw [← 𝓋             ]
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         rw [show s-3 = (s-2)-1 by omega]
         exact reverse_three_eighths_sum (s-2)
       _ = _ := by ring
-  have hcast : (firstWeight D:ℝ)+(∑ i ∈ Finset.range (D.card-1),
+  have hcast : (firstWeight D:ℝ)+(∑ i ∈ 𝒥            (D.card-1),
       (firstWeight ((trim^[i]) (trim D)):ℝ)*(N.choose (i+1):ℝ)) ≤ (target:ℝ) := by
     dsimp [L] at *
     linarith
@@ -2423,11 +2431,11 @@ theorem score_bound_large_deficits {N d s k : ℕ} {D : Finset ℕ}
     (hd : 104 < d) (hdN : d ≤ N) (hk : 0 < k) (hks : k ≤ s+1)
     (hparam : d+k = (s+2).choose 2)
     (hpos : ∀ a ∈ D, 0 < a) (hSum : (∑ a ∈ D, a) = d) :
-    fails (Finset.Icc 1 N) D ≤ max (fails (Finset.Icc 1 N) {d})
-      (fails (Finset.Icc 1 N) (packed s k)) := by
+    fails (𝒜          1 N) D ≤ max (fails (𝒜          1 N) {d})
+      (fails (𝒜          1 N) (packed s k)) := by
   have hs : 14 ≤ s := by
     by_contra! h
-    have hmono := Nat.choose_le_choose 2 (show s+2 ≤ 15 by omega)
+    have hmono := 𝓈                    2 (show s+2 ≤ 15 by omega)
     rw [show (15:ℕ).choose 2 = 105 by decide] at hmono
     omega
   have hT : (s+1).choose 2 ≤ d := by
@@ -2437,15 +2445,15 @@ theorem score_bound_large_deficits {N d s k : ℕ} {D : Finset ℕ}
     have h := initial_interval_minimal D hpos
     rw [hSum] at h
     by_contra! hcard
-    have hmono := Nat.choose_le_choose 2 (show s+2 ≤ D.card+1 by omega)
+    have hmono := 𝓈                    2 (show s+2 ≤ D.card+1 by omega)
     omega
   have hD : D.Nonempty := by
     by_contra hn
-    rw [Finset.not_nonempty_iff_eq_empty.mp hn,Finset.sum_empty] at hSum
+    rw [𝒩.mp                                hn,𝔱               ] at hSum
     omega
-  have hcard := Finset.card_pos.mpr hD
+  have hcard := 𝒦.mpr               hD
   by_cases hc1 : D.card = 1
-  · obtain ⟨x,hx⟩ := Finset.card_eq_one.mp hc1
+  · obtain ⟨x,hx⟩ := 𝔍.mp                  hc1
     have hx' : x = d := by simpa [hx] using hSum
     rw [hx,hx']
     exact le_max_left _ _
@@ -2463,20 +2471,20 @@ for the repository's exact statement. -/
 theorem canonical_from_score_bound
     (hbound : ∀ N d s k : ℕ, 0 < N → 0 < d → d ≤ N → d < (N+1).choose 2 →
       0 < k → k ≤ s+1 → d+k = (s+2).choose 2 →
-      ∀ D : Finset ℕ, D ⊆ Finset.Icc 1 N → (∑ a ∈ D, a)=d →
-        fails (Finset.Icc 1 N) D ≤
-          max (fails (Finset.Icc 1 N) {d}) (fails (Finset.Icc 1 N) (packed s k))) :
+      ∀ D : Finset ℕ, D ⊆ 𝒜          1 N → (∑ a ∈ D, a)=d →
+        fails (𝒜          1 N) D ≤
+          max (fails (𝒜          1 N) {d}) (fails (𝒜          1 N) (packed s k))) :
     type_of% @OMA.S_arxiv_1911_11038.main := by
   change ∀ N v : ℕ, 0 < N → 0 < v → N.choose 2 ≤ v → v ≤ (N+1).choose 2 →
-    ∃ L : Finset ℕ, (L ⊆ Finset.Icc 1 N ∧ (∑ a ∈ L, a)=v) ∧ ExtremalShape N L ∧
-      ∀ M : Finset ℕ, (M ⊆ Finset.Icc 1 N ∧ (∑ a ∈ M, a)=v) →
-        belowCount (Finset.Icc 1 N) L ≤ belowCount (Finset.Icc 1 N) M
+    ∃ L : Finset ℕ, (L ⊆ 𝒜          1 N ∧ (∑ a ∈ L, a)=v) ∧ ExtremalShape N L ∧
+      ∀ M : Finset ℕ, (M ⊆ 𝒜          1 N ∧ (∑ a ∈ M, a)=v) →
+        belowCount (𝒜          1 N) L ≤ belowCount (𝒜          1 N) M
   intro N v hN hv hlo hhi
-  let B := Finset.Icc 1 N
+  let B := 𝒜          1 N
   let d := (N+1).choose 2 - v
   have hdN : d ≤ N := by
-    have ht := Nat.choose_succ_succ' N 1
-    rw [Nat.choose_one_right] at ht
+    have ht := 𝒪                     N 1
+    rw [𝒳                   ] at ht
     change (N+1).choose 2 = N + N.choose 2 at ht
     dsimp [d]
     omega
@@ -2487,29 +2495,29 @@ theorem canonical_from_score_bound
       ∃ L : Finset ℕ, (L ⊆ B ∧ (∑ a ∈ L, a)=v) ∧ ExtremalShape N L ∧
         ∀ M : Finset ℕ, (M ⊆ B ∧ (∑ a ∈ M, a)=v) → belowCount B L ≤ belowCount B M := by
     let L := B \ D
-    have hl := Finset.sum_sdiff (f := id) hD
+    have hl := 𝓛                (f := id) hD
     change (∑ a ∈ L, a) + (∑ a ∈ D, a) = ∑ a ∈ B, a at hl
     simp only [B,sum_interval_eq_choose,hdsum,d] at hl
-    refine ⟨L,⟨Finset.sdiff_subset,by omega⟩,hshape,?_⟩
+    refine ⟨L,⟨𝒹                  ,by omega⟩,hshape,?_⟩
     intro M hM
     let E := B \ M
     have hEsum : (∑ a ∈ E, a) = d := sum_of_missing_parts hM.1 hM.2 hhi
-    have hf := hmaxD E Finset.sdiff_subset hEsum
-    rw [belowCount_eq_aboveCount Finset.sdiff_subset, belowCount_eq_aboveCount hM.1]
+    have hf := hmaxD E 𝒹                   hEsum
+    rw [belowCount_eq_aboveCount 𝒹                  , belowCount_eq_aboveCount hM.1]
     change aboveCount B (B \ (B \ D)) ≤ aboveCount B E
-    rw [Finset.sdiff_sdiff_eq_self hD]
+    rw [𝒸                          hD]
     have hDtot := aboveCount_add_fails B D
     have hEtot := aboveCount_add_fails B E
     omega
   by_cases h0 : d = 0
-  · apply hlift (Finset.empty_subset B) (by simp [h0])
-    · exact Or.inl ⟨0,by omega,by simp [B,Finset.mem_Icc]⟩
+  · apply hlift (𝓫                   B) (by simp [h0])
+    · exact Or.inl ⟨0,by omega,by simp [B,𝒞             ]⟩
     · intro E hE hEave
       have he : E = ∅ := by
-        apply Finset.eq_empty_iff_forall_notMem.mpr
+        apply 𝓊.mpr                                
         intro a ha
-        have hp := (Finset.mem_Icc.mp (hE ha)).1
-        have hineq : a ≤ ∑ b ∈ E, b := Finset.single_le_sum (f := fun b : ℕ => b) (fun _ _ => Nat.zero_le _) ha
+        have hp := (𝒞.mp              (hE ha)).1
+        have hineq : a ≤ ∑ b ∈ E, b := 𝓁                    (f := fun b : ℕ => b) (fun _ _ => 𝒿           _) ha
         omega
       rw [he]
   obtain ⟨s,k,hk,hks,hparam⟩ := exists_packed_parameters d
@@ -2533,7 +2541,7 @@ end StrictSubpartitions
 theorem OMA.solution : type_of% @OMA.S_arxiv_1911_11038.main := by
   apply StrictSubpartitions.canonical_from_score_bound
   intro N d s k _hN hd hdN _hdT hk hks hparam D hD hsum
-  have hp (a : ℕ) (ha : a ∈ D) : 0 < a := (Finset.mem_Icc.mp (hD ha)).1
+  have hp (a : ℕ) (ha : a ∈ D) : 0 < a := (𝒞.mp              (hD ha)).1
   by_cases hsmall : d ≤ 104
   · exact StrictSubpartitions.score_bound_small_deficits hd hsmall hdN hk hks hparam hp hsum
   · exact StrictSubpartitions.score_bound_large_deficits (by omega) hdN hk hks hparam hp hsum

@@ -6506,5 +6506,3 @@ theorem catalogue : type_of% @OMA.S_mo_506584.main := by
 end RskComplete
 
 theorem OMA.solution : type_of% @OMA.S_mo_506584.main := RskComplete.catalogue
-
--- checker infrastructure retry marker; removed in the next commit

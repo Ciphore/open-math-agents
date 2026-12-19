@@ -5361,5 +5361,3 @@ theorem OMA.solution : OMA.R_Erdos570_erdos_570_R1_H1_R1.H3 := by
   intro k hk
   obtain ⟨B, hB⟩ := OMA.SubErdos570R2.main sol_570_H1 sol_570_H2 k hk
   exact ⟨B, fun W V _ _ H G hconn _ _ hBV hroom hfree => hB W V H G hconn hBV hroom hfree⟩
-
--- checker infrastructure retry marker; removed in the next commit

@@ -4074,5 +4074,3 @@ end A085265H2
 
 theorem OMA.solution : OMA.R_oeis_a085265_R1.H2 := A085265H2.H2_proof
 
-
--- checker infrastructure retry marker; removed in the next commit

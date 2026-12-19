@@ -5001,5 +5001,3 @@ theorem OMA.solution : OMA.R_erdos_970_R1_H1_R1.H1 := by
   rw [𝓣               , 𝓣               , abs_of_nonneg h0, ← mul_assoc]
   exact h x hx
 
-
--- checker infrastructure retry marker; removed in the next commit
